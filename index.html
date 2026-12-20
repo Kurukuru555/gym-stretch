@@ -159,29 +159,6 @@
         </div>
       </section>
 
-      <!-- Safety Mode Toggle -->
-      <section class="bg-white rounded-2xl p-4 shadow-card border border-slate-100 flex items-center justify-between">
-        <div>
-          <div class="flex items-center gap-1.5">
-            <svg class="w-4 h-4 text-lavender-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-            </svg>
-            <h2 class="text-sm font-bold text-navy-800">安全モード</h2>
-          </div>
-          <p id="safety-desc" class="text-[11px] text-slate-500 mt-0.5">ブリッジ・壁倒立をスキップします</p>
-        </div>
-        
-        <!-- Segmented Control -->
-        <div class="flex bg-slate-100 p-1 rounded-xl">
-          <button type="button" id="btn-mode-alone" onclick="setSafetyMode('alone')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all">
-            ひとりで
-          </button>
-          <button type="button" id="btn-mode-parent" onclick="setSafetyMode('parent')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all">
-            親と一緒
-          </button>
-        </div>
-      </section>
-
       <!-- Course Selection (5m / 10m / 15m) -->
       <section class="space-y-3">
         <div class="flex items-center justify-between px-1">
@@ -667,15 +644,13 @@
       { id: 21, category: '体幹',       title: '体幹：プランク・右横向き',     point: 'お尻が落ちないようにキープ', quick: 0,  standard: 20, deep: 30, parentOnly: false },
       { id: 22, category: '体幹',       title: '体幹：プランク・左横向き',     point: 'お尻が落ちないようにキープ', quick: 0,  standard: 20, deep: 30, parentOnly: false },
       { id: 23, category: '体幹',       title: '体幹：V字バランス',            point: '足と背中は地面に着けないようにバランス', quick: 20, standard: 20, deep: 30, parentOnly: false },
-      { id: 24, category: '背中・倒立', title: 'ブリッジ',                     point: 'お腹を高く・肘、膝を伸ばす', quick: 0,  standard: 20, deep: 30, parentOnly: true },
-      { id: 25, category: '背中・倒立', title: '壁倒立',                       point: 'お腹を壁側でもOK。まっすぐキープ', quick: 0,  standard: 30, deep: 45, parentOnly: true },
+      { id: 24, category: '背中・倒立', title: 'ブリッジ',                     point: 'お腹を高く・肘、膝を伸ばす', quick: 0,  standard: 20, deep: 30 },
     ];
 
     /* ==========================================================================
        2. STATE
        ========================================================================== */
     let settings = {
-      safetyMode: 'alone',      // 'alone' | 'parent'
       selectedCourse: 'standard', // 'quick' | 'standard' | 'deep'
       voiceEnabled: true,
       sfxEnabled: true,
@@ -789,18 +764,17 @@
     /* ==========================================================================
        5. COURSE & MENU LOGIC
        ========================================================================== */
-    function getCourseSteps(courseId, safetyMode) {
+    function getCourseSteps(courseId) {
       return EXERCISES
         .filter(ex => ex[courseId] > 0)
-        .filter(ex => !(safetyMode === 'alone' && ex.parentOnly))
         .map(ex => ({
           ...ex,
           duration: ex[courseId],
         }));
     }
 
-    function getCourseTotalSeconds(courseId, safetyMode) {
-      const steps = getCourseSteps(courseId, safetyMode);
+    function getCourseTotalSeconds(courseId) {
+      const steps = getCourseSteps(courseId);
       const interval = COURSE_META[courseId].interval;
       const workSum = steps.reduce((acc, s) => acc + s.duration, 0);
       const intervalSum = steps.length > 0 ? steps.length * interval : 0; // includes initial prep
@@ -860,25 +834,10 @@
       const achieved = campDates.filter(d => logs[d]).length;
       document.getElementById('home-achieved-count').textContent = achieved;
 
-      // Safety mode toggle UI
-      const btnAlone = document.getElementById('btn-mode-alone');
-      const btnParent = document.getElementById('btn-mode-parent');
-      const safetyDesc = document.getElementById('safety-desc');
-
-      if (settings.safetyMode === 'alone') {
-        btnAlone.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-navy-900 shadow-sm transition-all';
-        btnParent.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:text-navy-800 transition-all';
-        safetyDesc.textContent = 'ブリッジ・壁倒立をスキップします';
-      } else {
-        btnParent.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-lavender-400 text-white shadow-sm transition-all';
-        btnAlone.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:text-navy-800 transition-all';
-        safetyDesc.textContent = 'ブリッジ・壁倒立を含めて実施します';
-      }
-
       // Course cards metadata & active style
       ['quick', 'standard', 'deep'].forEach(id => {
-        const steps = getCourseSteps(id, settings.safetyMode);
-        const totalSec = getCourseTotalSeconds(id, settings.safetyMode);
+        const steps = getCourseSteps(id);
+        const totalSec = getCourseTotalSeconds(id);
         document.getElementById(`meta-${id}-time`).textContent = `約${Math.round(totalSec / 60)}分`;
         document.getElementById(`meta-${id}-count`).textContent = steps.length;
 
@@ -910,12 +869,6 @@
         cell.title = dateStr;
         homeHeatmap.appendChild(cell);
       });
-    }
-
-    function setSafetyMode(mode) {
-      settings.safetyMode = mode;
-      saveSettings();
-      renderHome();
     }
 
     function selectCourse(courseId) {
@@ -1139,8 +1092,8 @@
     function openMenuModal() {
       const courseId = settings.selectedCourse;
       const meta = COURSE_META[courseId];
-      const steps = getCourseSteps(courseId, settings.safetyMode);
-      const totalSec = getCourseTotalSeconds(courseId, settings.safetyMode);
+      const steps = getCourseSteps(courseId);
+      const totalSec = getCourseTotalSeconds(courseId);
 
       document.getElementById('modal-menu-title').textContent = `${meta.label} メニュー`;
       document.getElementById('modal-menu-subtitle').textContent = `全${steps.length}ステップ・合計 ${formatDurationShort(totalSec)}（準備${meta.interval}秒含む）`;
@@ -1295,7 +1248,7 @@
     function startWorkout() {
       initAudio();
       const courseId = settings.selectedCourse;
-      const steps = getCourseSteps(courseId, settings.safetyMode);
+      const steps = getCourseSteps(courseId);
       if (steps.length === 0) return;
 
       timerState = {
@@ -1308,7 +1261,7 @@
         remaining: COURSE_META[courseId].interval,
         phaseTotal: COURSE_META[courseId].interval,
         intervalId: null,
-        actualTotalSeconds: getCourseTotalSeconds(courseId, settings.safetyMode),
+        actualTotalSeconds: getCourseTotalSeconds(courseId),
         wakeLock: null,
         wasPausedBeforeExitModal: false,
       };
@@ -1396,7 +1349,7 @@
       document.getElementById('timer-point').textContent = step.point;
 
       const parentNoteEl = document.getElementById('timer-parent-note');
-      if (step.parentNote && settings.safetyMode === 'parent') {
+      if (step.parentNote) {
         parentNoteEl.textContent = step.parentNote;
         parentNoteEl.classList.remove('hidden');
       } else {
