@@ -578,20 +578,25 @@
       </div>
 
       <!-- Timer Center Content -->
-      <div class="flex-1 flex flex-col items-center justify-center text-center my-3">
+      <div class="flex-1 flex flex-col items-center justify-center text-center my-2 space-y-2.5">
 
         <!-- Status Badge (WORK / NEXT UP) -->
-        <span id="timer-status-badge" class="px-4 py-1 rounded-full font-display text-xs font-bold tracking-[0.12em] uppercase mb-2 bg-zunda-100 text-zunda-700 border-2 border-zunda-300">
+        <span id="timer-status-badge" class="px-4 py-1 rounded-full font-display text-xs font-bold tracking-[0.12em] uppercase bg-zunda-100 text-zunda-700 border-2 border-zunda-300">
           STRETCH
         </span>
 
         <!-- Exercise Title -->
-        <h2 id="timer-title" class="text-2xl sm:text-3xl font-black text-cocoa-900 leading-tight px-2 mb-4 min-h-[2em] flex items-center justify-center">
+        <h2 id="timer-title" class="text-xl sm:text-2xl font-black text-cocoa-900 leading-tight px-2 min-h-[1.5em] flex items-center justify-center">
           手首の柔軟・手の平
         </h2>
 
-        <!-- Large SVG Circular Progress Ring -->
-        <div class="relative w-60 h-60 sm:w-64 sm:h-64 flex items-center justify-center bg-white rounded-full shadow-card border-4 border-zunda-100">
+        <!-- Stretch Pose Illustration Card -->
+        <div id="timer-illust-wrap" class="w-full max-w-[300px] bg-white rounded-3xl border-2 border-zunda-200 p-2 shadow-card flex items-center justify-center">
+          <img id="timer-illust-img" src="./images/stretch_10.png" alt="ストレッチのポーズ" class="max-h-32 sm:max-h-36 w-auto object-contain rounded-xl select-none" />
+        </div>
+
+        <!-- Circular Progress Ring + Animated Zundamon -->
+        <div class="relative w-44 h-44 sm:w-48 sm:h-48 flex items-center justify-center bg-white rounded-full shadow-card border-4 border-zunda-100">
           <svg class="w-full h-full -rotate-90 transform" viewBox="0 0 220 220">
             <!-- Background track -->
             <circle cx="110" cy="110" r="96" stroke="#E2F8D5" stroke-width="14" fill="none" />
@@ -599,20 +604,20 @@
             <circle id="timer-ring-progress" cx="110" cy="110" r="96" stroke="#5EC23B" stroke-width="14" stroke-linecap="round" fill="none" stroke-dasharray="603.185" stroke-dashoffset="0" />
           </svg>
           <div class="absolute inset-0 flex flex-col items-center justify-center">
-            <span id="timer-seconds" class="font-display text-7xl font-bold text-cocoa-900 tracking-tighter tabular-nums leading-none">
+            <span id="timer-seconds" class="font-display text-6xl font-bold text-cocoa-900 tracking-tighter tabular-nums leading-none">
               20
             </span>
-            <span id="timer-unit" class="font-display text-xs font-bold text-zunda-600 tracking-widest uppercase mt-2">
+            <span id="timer-unit" class="font-display text-[11px] font-bold text-zunda-600 tracking-widest uppercase mt-1.5">
               SECONDS
             </span>
           </div>
           <!-- Animated Cheering Official Zundamon -->
-          <img id="timer-zunda-img" src="./images/zunda-cheer.png" alt="応援ずんだもん" class="absolute -bottom-3 -right-5 h-24 w-auto object-contain animate-zunda-sway drop-shadow-md select-none pointer-events-none" />
+          <img id="timer-zunda-img" src="./images/zunda-cheer.png" alt="応援ずんだもん" class="absolute -bottom-2 -right-6 h-20 w-auto object-contain animate-zunda-sway drop-shadow-md select-none pointer-events-none" />
         </div>
 
         <!-- Reps Manual Complete Button (Shown ONLY for reps exercises during work phase) -->
-        <div id="reps-complete-wrap" class="hidden mt-4 w-full">
-          <button type="button" id="btn-reps-complete" onclick="completeRepsStep()" class="btn-pop w-full py-4 px-6 rounded-[24px] bg-gradient-to-r from-berry-400 to-berry-500 hover:from-berry-500 hover:to-berry-600 text-white font-black text-lg border-2 border-berry-600/30 shadow-pop-pink transition-all flex items-center justify-center gap-2 animate-pop">
+        <div id="reps-complete-wrap" class="hidden w-full">
+          <button type="button" id="btn-reps-complete" onclick="completeRepsStep()" class="btn-pop w-full py-3.5 px-6 rounded-[24px] bg-gradient-to-r from-berry-400 to-berry-500 hover:from-berry-500 hover:to-berry-600 text-white font-black text-lg border-2 border-berry-600/30 shadow-pop-pink transition-all flex items-center justify-center gap-2 animate-pop">
             <span>✨</span>
             <span>できたのだ</span>
             <span>✨</span>
@@ -620,11 +625,11 @@
         </div>
 
         <!-- Key Point Speech Box -->
-        <div id="timer-point-box" class="mt-4 w-full bg-white border-2 border-zunda-200 rounded-3xl p-4 min-h-[76px] flex flex-col items-center justify-center shadow-sm">
-          <p id="timer-point" class="text-sm font-bold text-cocoa-900 leading-relaxed">
+        <div id="timer-point-box" class="w-full bg-white border-2 border-zunda-200 rounded-3xl p-3.5 min-h-[64px] flex flex-col items-center justify-center shadow-sm">
+          <p id="timer-point" class="text-xs sm:text-sm font-bold text-cocoa-900 leading-relaxed">
             指は自分の方を向けて、ゆっくり伸ばすのだ！
           </p>
-          <p id="timer-parent-note" class="hidden text-xs font-extrabold text-berry-500 mt-1.5 bg-berry-50 px-3 py-1 rounded-full">
+          <p id="timer-parent-note" class="hidden text-xs font-extrabold text-berry-500 mt-1 bg-berry-50 px-3 py-0.5 rounded-full">
             ※保護者は肩甲骨辺りを優しく押してサポートなのだ！
           </p>
         </div>
@@ -781,6 +786,7 @@
     const EXERCISES = [
       {
         id: 1, category: '足・手首', title: '手首の柔軟・手の平',
+        image: './images/stretch_10.png',
         point: '指は自分の方を向けて、ゆっくり伸ばすのだ！',
         voiceIntroFirst: '最初は、手首の柔軟、手の平なのだ！',
         voiceIntro: '次は、手首の柔軟、手の平なのだ！',
@@ -789,6 +795,7 @@
       },
       {
         id: 2, category: '足・手首', title: '手首の柔軟・手の甲',
+        image: './images/stretch_10.png',
         point: '手の甲を地面に着けて、無理せず伸ばすのだ！',
         voiceIntro: '次は、手首の柔軟、手の甲なのだ！',
         voiceWork: 'スタートなのだ！手の甲を地面に着けて、無理せず伸ばすのだ！',
@@ -796,6 +803,7 @@
       },
       {
         id: 3, category: '脚・股関節', title: '前屈（フレックス）',
+        image: './images/stretch_1.png',
         point: '膝を伸ばし、つま先を上（自分の方）に向けて前に倒れるのだ！',
         voiceIntro: '次は、前屈、フレックスなのだ！',
         voiceWork: '前屈、フレックスなのだ！膝を伸ばして、つま先を上に向けるのだ！',
@@ -803,6 +811,7 @@
       },
       {
         id: 4, category: '脚・股関節', title: '前屈（ポイント）',
+        image: './images/stretch_2.png',
         point: '膝を伸ばし、つま先をまっすぐ前に伸ばして倒れるのだ！',
         voiceIntro: '次は、前屈、ポイントなのだ！',
         voiceWork: '前屈、ポイントなのだ！つま先をまっすぐ伸ばすのだ！',
@@ -810,6 +819,7 @@
       },
       {
         id: 5, category: '脚・股関節', title: '股関節',
+        image: './images/stretch_3.png',
         point: '足裏を合わせて、膝が床につくように開くのだ！',
         voiceIntro: '次は、股関節なのだ！',
         voiceWork: 'スタートなのだ！足裏を合わせて、膝が床につくように開くのだ！',
@@ -817,6 +827,7 @@
       },
       {
         id: 6, category: '脚・股関節', title: '横開脚・右',
+        image: './images/stretch_5.png',
         point: '膝は上向き、つま先を伸ばして右へ倒すのだ！',
         voiceIntro: '次は、横開脚、右なのだ！',
         voiceWork: 'スタートなのだ！膝は上向き、つま先を伸ばして右へ行くのだ！',
@@ -824,6 +835,7 @@
       },
       {
         id: 7, category: '脚・股関節', title: '横開脚・左',
+        image: './images/stretch_5.png',
         point: '膝は上向き、つま先を伸ばして左へ倒すのだ！',
         voiceIntro: '次は、横開脚、左なのだ！',
         voiceWork: 'スタートなのだ！膝は上向き、つま先を伸ばして左へ行くのだ！',
@@ -831,6 +843,7 @@
       },
       {
         id: 8, category: '脚・股関節', title: '横開脚・前',
+        image: './images/stretch_4.png',
         point: '膝が内側に倒れないように、前へ倒すのだ！',
         voiceIntro: '次は、横開脚、前なのだ！',
         voiceWork: 'スタートなのだ！膝が内側に倒れないように、前へ倒すのだ！',
@@ -838,6 +851,7 @@
       },
       {
         id: 9, category: '脚・股関節', title: '前後開脚・右前',
+        image: './images/stretch_6.png',
         point: '前後の足の向きをまっすぐにするのだ！',
         voiceIntro: '次は、前後開脚、右前なのだ！',
         voiceWork: 'スタートなのだ！前後の足の向きをまっすぐにするのだ！',
@@ -845,6 +859,7 @@
       },
       {
         id: 10, category: '脚・股関節', title: '前後開脚・左前',
+        image: './images/stretch_6.png',
         point: '骨盤をまっすぐ前に向ける意識なのだ！',
         voiceIntro: '次は、前後開脚、左前なのだ！',
         voiceWork: 'スタートなのだ！骨盤をまっすぐ前に向ける意識なのだ！',
@@ -852,6 +867,7 @@
       },
       {
         id: 11, category: '肩', title: '肩：長座から後ろへ',
+        image: './images/stretch_7.png',
         point: '手は広げすぎず肩幅と同じ！ゆっくり伸ばすのだ！',
         voiceIntro: '次は、肩、長座から後ろへなのだ！',
         voiceWork: 'スタートなのだ！手は肩幅と同じにして、ゆっくり伸ばすのだ！',
@@ -859,6 +875,7 @@
       },
       {
         id: 12, category: '肩', title: '肩：ねこポーズ',
+        image: './images/stretch_8.png',
         point: '手を伸ばしてお尻を高く！脇が地面に着くようにするのだ！',
         parentNote: '※保護者は肩甲骨辺りを優しく押してサポートなのだ！',
         voiceIntro: '次は、肩、ねこポーズなのだ！',
@@ -867,6 +884,7 @@
       },
       {
         id: 13, category: '肩', title: '肩：壁・床で伸ばす（右）',
+        image: './images/stretch_9.png',
         point: 'いろいろな角度で右肩の伸びを感じるのだ！',
         voiceIntro: '次は、肩、壁や床で伸ばす、右なのだ！',
         voiceWork: 'スタートなのだ！いろいろな角度で右肩の伸びを感じるのだ！',
@@ -874,6 +892,7 @@
       },
       {
         id: 14, category: '肩', title: '肩：壁・床で伸ばす（左）',
+        image: './images/stretch_9.png',
         point: 'いろいろな角度で左肩の伸びを感じるのだ！',
         voiceIntro: '次は、肩、壁や床で伸ばす、左なのだ！',
         voiceWork: 'スタートなのだ！いろいろな角度で左肩の伸びを感じるのだ！',
@@ -881,6 +900,7 @@
       },
       {
         id: 15, category: '背中・倒立', title: '足抜き',
+        image: './images/stretch_12.png',
         type: 'reps',
         reps: 3,
         estimatedSec: 30,
@@ -891,6 +911,7 @@
       },
       {
         id: 16, category: '背中・倒立', title: 'あざらし',
+        image: './images/stretch_11.png',
         point: '胸を高くして、体を反るのだ！',
         voiceIntro: '次は、あざらしなのだ！',
         voiceWork: 'スタートなのだ！胸を高くして、体を反るのだ！',
@@ -898,6 +919,7 @@
       },
       {
         id: 17, category: '背中・倒立', title: 'えび',
+        image: './images/stretch_13.png',
         point: '背中とお尻を高く持ち上げるのだ！',
         voiceIntro: '次は、えびなのだ！',
         voiceWork: 'スタートなのだ！背中とお尻を高く持ち上げるのだ！',
@@ -905,6 +927,7 @@
       },
       {
         id: 18, category: '背中・倒立', title: '足首を持って引き上げる',
+        image: './images/stretch_14.png',
         point: 'うつ伏せで外側から足首を持って上に引き上げるのだ！胸と膝は地面から浮かせるのだ！',
         voiceIntro: '次は、足首を持って引き上げるのだ！',
         voiceWork: 'スタートなのだ！外側から足首を持って、上に引き上げるのだ！',
@@ -912,6 +935,7 @@
       },
       {
         id: 19, category: '背中・倒立', title: '背倒立',
+        image: './images/stretch_15.png',
         point: '背中・お尻・足を一直線にまっすぐにするのだ！',
         voiceIntro: '次は、背倒立なのだ！',
         voiceWork: 'スタートなのだ！背中、お尻、足を一直線にまっすぐにするのだ！',
@@ -919,6 +943,7 @@
       },
       {
         id: 20, category: '体幹', title: '体幹：プランク・下向き',
+        image: './images/stretch_18.png',
         point: '肘を着いてお腹を下に！頭からかかとまで一直線なのだ！',
         voiceIntro: '次は、体幹、プランク、下向きなのだ！',
         voiceWork: 'スタートなのだ！頭からかかとまで、一直線にするのだ！',
@@ -926,6 +951,7 @@
       },
       {
         id: 21, category: '体幹', title: '体幹：プランク・右横向き',
+        image: './images/stretch_18.png',
         point: 'お尻が落ちないようにキープするのだ！',
         voiceIntro: '次は、体幹、プランク、右横向きなのだ！',
         voiceWork: 'スタートなのだ！お尻が落ちないようにキープするのだ！',
@@ -933,6 +959,7 @@
       },
       {
         id: 22, category: '体幹', title: '体幹：プランク・左横向き',
+        image: './images/stretch_18.png',
         point: 'お尻が落ちないようにキープするのだ！',
         voiceIntro: '次は、体幹、プランク、左横向きなのだ！',
         voiceWork: 'スタートなのだ！お尻が落ちないようにキープするのだ！',
@@ -940,6 +967,7 @@
       },
       {
         id: 23, category: '体幹', title: '体幹：V字バランス',
+        image: './images/stretch_18.png',
         point: '足と背中は地面に着けないようにバランスをとるのだ！',
         voiceIntro: '次は、体幹、ブイ字バランスなのだ！',
         voiceWork: 'スタートなのだ！足と背中は地面に着けないようにバランスをとるのだ！',
@@ -947,6 +975,7 @@
       },
       {
         id: 24, category: '背中・倒立', title: 'ブリッジ',
+        image: './images/stretch_16.png',
         point: 'お腹を高く！肘と膝をしっかり伸ばすのだ！',
         voiceIntro: '次は、ブリッジなのだ！',
         voiceWork: 'スタートなのだ！お腹を高く、肘と膝を伸ばすのだ！',
@@ -1518,8 +1547,11 @@
           ? 'bg-berry-100 text-berry-600 border-berry-200'
           : 'bg-zunda-100 text-zunda-700 border-zunda-200';
         return `
-          <div class="flex items-start gap-3 p-3 rounded-2xl bg-zunda-50/60 border border-zunda-200/80">
-            <span class="font-display text-xs font-bold text-white bg-zunda-400 w-6 h-6 rounded-full flex items-center justify-center shrink-0 tabular-nums">${idx + 1}</span>
+          <div class="flex items-center gap-3 p-2.5 rounded-2xl bg-zunda-50/60 border border-zunda-200/80">
+            <div class="relative shrink-0">
+              <img src="${s.image}" alt="${s.title}" class="w-16 h-12 rounded-xl bg-white border border-zunda-200 object-contain p-0.5" loading="lazy" />
+              <span class="absolute -top-1.5 -left-1.5 font-display text-[10px] font-bold text-white bg-zunda-500 w-5 h-5 rounded-full flex items-center justify-center shadow-sm tabular-nums">${idx + 1}</span>
+            </div>
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-2">
                 <p class="text-xs font-extrabold text-cocoa-900 truncate">${s.title}</p>
@@ -1866,9 +1898,15 @@
         ring.style.stroke = '#5EC23B';
       }
 
-      // Title & Point
+      // Title, Illustration & Point
       document.getElementById('timer-title').textContent = step.title;
       document.getElementById('timer-point').textContent = step.point;
+
+      const illustImg = document.getElementById('timer-illust-img');
+      if (illustImg && step.image) {
+        illustImg.src = step.image;
+        illustImg.alt = step.title;
+      }
 
       const parentNoteEl = document.getElementById('timer-parent-note');
       if (step.parentNote) {
@@ -1886,17 +1924,17 @@
 
       if (isRepsWork) {
         secondsEl.textContent = `${step.reps}回`;
-        secondsEl.className = 'font-display text-6xl font-bold text-berry-500 tracking-tight leading-none';
+        secondsEl.className = 'font-display text-5xl font-bold text-berry-500 tracking-tight leading-none';
         unitEl.textContent = '自分のペースで！';
-        unitEl.className = 'text-xs font-extrabold text-berry-500 tracking-wider mt-2';
+        unitEl.className = 'text-[11px] font-extrabold text-berry-500 tracking-wider mt-1.5';
         ring.style.strokeDashoffset = 0;
         repsWrap.classList.remove('hidden');
         pauseBtn.classList.add('hidden');
       } else {
         secondsEl.textContent = timerState.remaining;
-        secondsEl.className = 'font-display text-7xl font-bold text-cocoa-900 tracking-tighter tabular-nums leading-none';
+        secondsEl.className = 'font-display text-6xl font-bold text-cocoa-900 tracking-tighter tabular-nums leading-none';
         unitEl.textContent = 'SECONDS';
-        unitEl.className = 'font-display text-xs font-bold text-zunda-600 tracking-widest uppercase mt-2';
+        unitEl.className = 'font-display text-[11px] font-bold text-zunda-600 tracking-widest uppercase mt-1.5';
         const progress = timerState.phaseTotal > 0 ? timerState.remaining / timerState.phaseTotal : 0;
         ring.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - progress);
         repsWrap.classList.add('hidden');
