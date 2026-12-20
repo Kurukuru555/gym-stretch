@@ -3,81 +3,105 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>ROAD TO 2027.02.21 | Gymnastics Stretch</title>
+  <title>ずんだもんストレッチ | ROAD TO 2027.02.21</title>
   <!-- PWA Meta & Manifest -->
   <link rel="manifest" href="./manifest.webmanifest" />
-  <meta name="theme-color" content="#1E293B" />
+  <meta name="theme-color" content="#7ED957" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Gym Stretch" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ずんだストレッチ" />
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Outfit (English/Numbers), Inter, Noto Sans JP -->
+  <!-- Google Fonts: Fredoka (Pop rounded numbers/English) & M PLUS Rounded 1c (Cute rounded Japanese) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            base: '#F8FAFC',
+            base: '#F3FBF2',
             surface: '#FFFFFF',
-            lavender: {
-              50: '#F5F3FB',
-              100: '#EAE6F7',
-              200: '#D4CCEE',
-              300: '#B5A8E0',
-              400: '#8B7EC8',
-              500: '#7263B5',
-              600: '#5A4B9C',
-              700: '#45387D',
+            zunda: {
+              50:  '#F2FCEB',
+              100: '#E2F8D5',
+              200: '#C5F0AC',
+              300: '#9CE576',
+              400: '#7ED957',
+              500: '#5EC23B',
+              600: '#439E25',
+              700: '#32781C',
+              800: '#275D17',
+              900: '#1D4612',
             },
-            navy: {
-              800: '#1E293B',
-              900: '#0F172A',
+            berry: {
+              50:  '#FFF0F7',
+              100: '#FFE0EF',
+              200: '#FFC2DF',
+              300: '#FF94C8',
+              400: '#FF6BAE',
+              500: '#F54791',
+              600: '#DB2B77',
             },
-            gold: {
-              50: '#FFFBEB',
-              100: '#FEF3C7',
-              500: '#F59E0B',
-              600: '#D97706',
+            lemon: {
+              50:  '#FFFCE8',
+              100: '#FFF6C2',
+              200: '#FFEB85',
+              300: '#FFDC4D',
+              400: '#FFC926',
+              500: '#F0AE00',
+            },
+            skyz: {
+              50:  '#F0FAFF',
+              100: '#DCF2FF',
+              300: '#7DD3FC',
+              500: '#38BDF8',
+            },
+            cocoa: {
+              700: '#49634B',
+              800: '#2E4731',
+              900: '#1F3522',
             }
           },
           fontFamily: {
-            sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
-            display: ['"Outfit"', '"Inter"', 'sans-serif'],
+            sans: ['"M PLUS Rounded 1c"', 'sans-serif'],
+            display: ['"Fredoka"', '"M PLUS Rounded 1c"', 'sans-serif'],
           },
           boxShadow: {
-            'soft': '0 4px 20px -2px rgba(30, 41, 59, 0.05)',
-            'card': '0 2px 10px -1px rgba(30, 41, 59, 0.04)',
-            'glow': '0 8px 25px -4px rgba(139, 126, 200, 0.35)',
+            'pop': '0 5px 0 0 rgba(94, 194, 59, 0.22)',
+            'pop-strong': '0 5px 0 0 #439E25',
+            'pop-pink': '0 5px 0 0 #DB2B77',
+            'pop-lemon': '0 4px 0 0 #E09F00',
+            'card': '0 6px 18px -4px rgba(67, 158, 37, 0.12)',
           }
         }
       }
     }
   </script>
   <style>
-    /* Smooth scrolling and subtle custom styling */
     html, body {
-      background-color: #F8FAFC;
-      color: #1E293B;
+      background-color: #F3FBF2;
+      background-image:
+        radial-gradient(#C5F0AC 1.5px, transparent 1.5px),
+        radial-gradient(#FFE0EF 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: #1F3522;
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: none;
     }
     .font-display {
-      font-family: 'Outfit', 'Inter', sans-serif;
+      font-family: 'Fredoka', 'M PLUS Rounded 1c', sans-serif;
     }
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
-    /* Circular progress transition */
     #timer-ring-progress {
       transition: stroke-dashoffset 0.25s linear, stroke 0.3s ease;
     }
-    /* Hide scrollbar for clean horizontal/vertical containers */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -85,138 +109,213 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    /* Safe area bottom padding for mobile */
     .pb-safe {
-      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(6.2rem + env(safe-area-inset-bottom, 0px));
     }
     .nav-safe {
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
-    /* Subtle fade animation */
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-fade-in {
-      animation: fadeIn 0.25s ease-out forwards;
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-5px) rotate(1.5deg); }
+    }
+    .animate-floaty {
+      animation: floaty 2.8s ease-in-out infinite;
+    }
+    @keyframes popBounce {
+      0% { transform: scale(0.92); }
+      50% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+    .animate-pop {
+      animation: popBounce 0.35s ease-out;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      z-index: 60;
+      pointer-events: none;
+      border-radius: 4px;
+      animation: confettiFall 2.4s ease-in forwards;
+    }
+    .btn-pop:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 0 rgba(0, 0, 0, 0.15) !important;
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-lavender-200 selection:text-navy-900">
+<body class="font-sans antialiased selection:bg-zunda-200 selection:text-cocoa-900">
+
+  <!-- Reusable Cute Zundamon-inspired Chibi SVG Sprite Definitions -->
+  <svg class="hidden" aria-hidden="true">
+    <defs>
+      <g id="zunda-fairy-svg">
+        <!-- Sparkles around -->
+        <path d="M12 18 L14 13 L16 18 L21 20 L16 22 L14 27 L12 22 L7 20 Z" fill="#FFC926"/>
+        <circle cx="88" cy="22" r="3.5" fill="#FF6BAE"/>
+        <circle cx="92" cy="34" r="2" fill="#7ED957"/>
+        <!-- Edamame ears (left & right) -->
+        <ellipse cx="32" cy="24" rx="10" ry="18" transform="rotate(-24 32 24)" fill="#7ED957" stroke="#275D17" stroke-width="3.2"/>
+        <ellipse cx="32" cy="24" rx="4.5" ry="10" transform="rotate(-24 32 24)" fill="#C5F0AC"/>
+        <ellipse cx="68" cy="24" rx="10" ry="18" transform="rotate(24 68 24)" fill="#7ED957" stroke="#275D17" stroke-width="3.2"/>
+        <ellipse cx="68" cy="24" rx="4.5" ry="10" transform="rotate(24 68 24)" fill="#C5F0AC"/>
+        <!-- Head / Hair -->
+        <circle cx="50" cy="56" r="30" fill="#7ED957" stroke="#275D17" stroke-width="3.2"/>
+        <!-- Face -->
+        <ellipse cx="50" cy="61" rx="23" ry="20" fill="#FFF7EC"/>
+        <!-- Cute bangs -->
+        <path d="M27 52 Q36 37 44 49 Q50 38 56 49 Q64 37 73 52 Q66 31 50 30 Q34 31 27 52 Z" fill="#7ED957" stroke="#275D17" stroke-width="2.6" stroke-linejoin="round"/>
+        <!-- Eyes -->
+        <circle cx="40" cy="60" r="4.2" fill="#275D17"/>
+        <circle cx="38.7" cy="58.5" r="1.5" fill="#FFFFFF"/>
+        <circle cx="60" cy="60" r="4.2" fill="#275D17"/>
+        <circle cx="58.7" cy="58.5" r="1.5" fill="#FFFFFF"/>
+        <!-- Rosy cheeks -->
+        <ellipse cx="33" cy="66" rx="4.5" ry="2.6" fill="#FF94C8" opacity="0.8"/>
+        <ellipse cx="67" cy="66" rx="4.5" ry="2.6" fill="#FF94C8" opacity="0.8"/>
+        <!-- Happy mouth -->
+        <path d="M44 67 Q50 74 56 67" fill="none" stroke="#275D17" stroke-width="2.8" stroke-linecap="round"/>
+        <!-- Little ribbon bow -->
+        <circle cx="50" cy="83" r="4" fill="#FF6BAE" stroke="#275D17" stroke-width="2.2"/>
+        <path d="M46 83 L38 79 L39 87 Z" fill="#FF94C8" stroke="#275D17" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M54 83 L62 79 L61 87 Z" fill="#FF94C8" stroke="#275D17" stroke-width="2" stroke-linejoin="round"/>
+      </g>
+    </defs>
+  </svg>
 
   <!-- App Container (Centered mobile width on desktop) -->
-  <div id="app" class="max-w-md mx-auto min-h-screen bg-base relative flex flex-col">
+  <div id="app" class="max-w-md mx-auto min-h-screen relative flex flex-col">
 
     <!-- ==================== TAB 1: HOME ==================== -->
-    <main id="view-home" class="flex-1 px-5 pt-6 pb-safe space-y-5 animate-fade-in">
-      
+    <main id="view-home" class="flex-1 px-4 pt-5 pb-safe space-y-4 animate-fade-in">
+
       <!-- Top Header -->
-      <header class="flex items-center justify-between">
-        <div>
-          <p class="font-display text-[11px] font-bold tracking-[0.2em] text-lavender-500 uppercase">Gymnastics Log</p>
-          <h1 class="font-display text-lg font-extrabold tracking-tight text-navy-900">ROAD TO 2027.02.21</h1>
+      <header class="flex items-center justify-between bg-white/90 backdrop-blur-sm rounded-3xl px-4 py-3 border-2 border-zunda-200 shadow-card">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-zunda-100 border-2 border-zunda-300 flex items-center justify-center shrink-0">
+            <svg class="w-9 h-9" viewBox="0 0 100 100"><use href="#zunda-fairy-svg"/></svg>
+          </div>
+          <div>
+            <p class="font-display text-[10px] font-bold tracking-[0.16em] text-berry-500 uppercase">★ ZUNDA STRETCH ★</p>
+            <h1 class="font-display text-base font-bold tracking-tight text-cocoa-900 leading-tight">ROAD TO 2027.02.21</h1>
+          </div>
         </div>
-        <div id="home-today-badge" class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-600 shadow-card">
+        <div id="home-today-badge" class="px-3 py-1.5 rounded-full bg-lemon-100 border-2 border-lemon-300 text-xs font-extrabold text-cocoa-900 shadow-sm">
           --/--
         </div>
       </header>
 
-      <!-- Hero Countdown & Phase Card -->
-      <section class="relative overflow-hidden rounded-3xl bg-navy-800 text-white p-6 shadow-soft">
-        <!-- Decorative subtle gradients -->
-        <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-lavender-400/20 blur-2xl pointer-events-none"></div>
-        <div class="absolute -bottom-10 -left-10 w-32 h-32 rounded-full bg-gold-500/10 blur-2xl pointer-events-none"></div>
+      <!-- Hero Countdown & Zundamon Cheer Card -->
+      <section class="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-zunda-400 via-zunda-500 to-zunda-600 text-white p-5 border-2 border-zunda-700/20 shadow-pop-strong">
+        <!-- Decorative pop circles & stars -->
+        <div class="absolute -top-10 -right-10 w-36 h-36 rounded-full bg-lemon-200/35 blur-xl pointer-events-none"></div>
+        <div class="absolute -bottom-8 -left-8 w-28 h-28 rounded-full bg-berry-300/30 blur-xl pointer-events-none"></div>
+        <span class="absolute top-3 right-4 text-lemon-200 text-lg select-none pointer-events-none">✦</span>
+        <span class="absolute bottom-14 right-3 text-berry-100 text-sm select-none pointer-events-none">★</span>
 
-        <div class="relative z-10 flex items-end justify-between">
+        <div class="relative z-10 flex items-center justify-between gap-2">
           <div>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-100 border border-gold-500/30 font-display text-[11px] font-semibold tracking-wider uppercase mb-2">
-              <span class="w-1.5 h-1.5 rounded-full bg-gold-500"></span>
-              大会本番まで
+            <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/95 text-zunda-700 font-bold text-[11px] shadow-sm mb-2">
+              <span class="text-berry-500">♥</span>
+              大会本番まであと…
             </span>
-            <div class="flex items-baseline gap-1.5">
-              <span class="font-display text-2xl font-bold text-lavender-300">D-</span>
-              <span id="countdown-days" class="font-display text-6xl font-extrabold tracking-tight leading-none tabular-nums">63</span>
-              <span class="text-sm font-medium text-slate-300 ml-1">日</span>
+            <div class="flex items-baseline gap-1">
+              <span class="font-display text-2xl font-bold text-lemon-100 drop-shadow-sm">D-</span>
+              <span id="countdown-days" class="font-display text-6xl font-bold tracking-tight leading-none tabular-nums drop-shadow-sm">63</span>
+              <span class="text-sm font-extrabold text-white/95 ml-1">日なのだ！</span>
             </div>
           </div>
-          <div class="text-right">
-            <p class="text-[11px] text-slate-400 font-medium">達成日数</p>
-            <p class="font-display text-xl font-bold text-white tabular-nums">
-              <span id="home-achieved-count">0</span><span class="text-xs text-slate-400 font-normal"> / 63</span>
-            </p>
+          <div class="flex flex-col items-end shrink-0">
+            <svg class="w-16 h-16 animate-floaty drop-shadow-md" viewBox="0 0 100 100"><use href="#zunda-fairy-svg"/></svg>
+            <div class="mt-1 px-2.5 py-0.5 rounded-full bg-cocoa-900/25 backdrop-blur-xs text-[11px] font-bold tabular-nums">
+              達成 <span id="home-achieved-count" class="font-display text-sm text-lemon-200">0</span><span id="home-total-days" class="opacity-85"> / 64</span>
+            </div>
           </div>
         </div>
 
-        <!-- Phase Divider & Message -->
-        <div class="relative z-10 mt-5 pt-4 border-t border-white/10">
+        <!-- Zundamon Speech Bubble -->
+        <div class="relative z-10 mt-3.5 bg-white text-cocoa-900 rounded-2xl p-3.5 border-2 border-zunda-200 shadow-sm">
           <div class="flex items-center justify-between mb-1">
-            <span id="phase-label" class="font-display text-xs font-bold tracking-wider text-lavender-300 uppercase">PHASE 1</span>
-            <span id="phase-title" class="text-xs font-semibold text-white">土台・習慣づくり</span>
+            <span id="phase-label" class="px-2 py-0.5 rounded-full bg-zunda-100 text-zunda-700 font-display text-[10px] font-bold tracking-wider uppercase">PHASE 1</span>
+            <span id="phase-title" class="text-[11px] font-extrabold text-berry-500">土台・習慣づくりなのだ！</span>
           </div>
-          <p id="phase-message" class="text-xs text-slate-300 leading-relaxed">
-            まずはペースをつかもう。呼吸を止めずにじっくり。
+          <p id="phase-message" class="text-xs font-bold text-cocoa-800 leading-relaxed">
+            まずはペースをつかむのだ！呼吸を止めずにじっくり伸ばすのだ〜！
           </p>
         </div>
       </section>
 
       <!-- Course Selection (5m / 10m / 15m) -->
-      <section class="space-y-3">
+      <section class="space-y-2.5">
         <div class="flex items-center justify-between px-1">
-          <h2 class="text-sm font-bold text-navy-800">今日のコースを選択</h2>
-          <button type="button" onclick="openMenuModal()" class="text-xs font-semibold text-lavender-600 hover:text-lavender-700 flex items-center gap-1 py-1">
-            <span>メニュー一覧を確認</span>
+          <h2 class="text-sm font-extrabold text-cocoa-900 flex items-center gap-1.5">
+            <span class="text-zunda-500 text-base">★</span> 今日のコースをえらぶのだ！
+          </h2>
+          <button type="button" onclick="openMenuModal()" class="text-xs font-extrabold text-berry-500 bg-berry-50 hover:bg-berry-100 border border-berry-200 px-3 py-1 rounded-full flex items-center gap-1 transition-colors">
+            <span>メニューを見る</span>
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
             </svg>
           </button>
         </div>
 
         <div class="grid grid-cols-3 gap-2.5">
           <!-- 5 min QUICK -->
-          <button type="button" id="course-card-quick" onclick="selectCourse('quick')" class="course-card text-left p-3.5 rounded-2xl border-2 transition-all flex flex-col justify-between min-h-[126px]">
+          <button type="button" id="course-card-quick" onclick="selectCourse('quick')" class="course-card text-left p-3 rounded-3xl border-2 transition-all flex flex-col justify-between min-h-[130px]">
             <div>
-              <span class="font-display text-[10px] font-bold tracking-widest uppercase block mb-0.5 opacity-80">QUICK</span>
+              <span class="font-display text-[10px] font-bold tracking-wider uppercase block mb-0.5 opacity-80">QUICK</span>
               <div class="flex items-baseline gap-0.5">
-                <span class="font-display text-2xl font-extrabold leading-none">5</span>
-                <span class="font-display text-xs font-semibold">min</span>
+                <span class="font-display text-2xl font-bold leading-none">5</span>
+                <span class="font-display text-xs font-bold">min</span>
               </div>
-              <p class="text-[10px] mt-1.5 leading-tight opacity-75">疲れた日・忙しい日</p>
+              <p class="text-[10px] font-bold mt-1.5 leading-tight opacity-85">さくっと軽めなのだ</p>
             </div>
-            <div class="pt-2 mt-2 border-t border-current/10 text-[10px] font-medium tabular-nums">
+            <div class="pt-2 mt-2 border-t border-current/15 text-[10px] font-bold tabular-nums">
               <span id="meta-quick-time">約5分</span>・<span id="meta-quick-count">14</span>種
             </div>
           </button>
 
           <!-- 10 min STANDARD -->
-          <button type="button" id="course-card-standard" onclick="selectCourse('standard')" class="course-card relative text-left p-3.5 rounded-2xl border-2 transition-all flex flex-col justify-between min-h-[126px]">
-            <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-gold-500 text-white text-[9px] font-bold tracking-wider whitespace-nowrap shadow-sm">
-              おすすめ
+          <button type="button" id="course-card-standard" onclick="selectCourse('standard')" class="course-card relative text-left p-3 rounded-3xl border-2 transition-all flex flex-col justify-between min-h-[130px]">
+            <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-berry-400 text-white text-[9px] font-extrabold tracking-wider whitespace-nowrap shadow-sm border border-white">
+              ★ おすすめ
             </span>
             <div>
-              <span class="font-display text-[10px] font-bold tracking-widest uppercase block mb-0.5 opacity-80">STANDARD</span>
+              <span class="font-display text-[10px] font-bold tracking-wider uppercase block mb-0.5 opacity-80">STANDARD</span>
               <div class="flex items-baseline gap-0.5">
-                <span class="font-display text-2xl font-extrabold leading-none">10</span>
-                <span class="font-display text-xs font-semibold">min</span>
+                <span class="font-display text-2xl font-bold leading-none">10</span>
+                <span class="font-display text-xs font-bold">min</span>
               </div>
-              <p class="text-[10px] mt-1.5 leading-tight opacity-75">基本の全種目</p>
+              <p class="text-[10px] font-bold mt-1.5 leading-tight opacity-85">基本の全種目なのだ</p>
             </div>
-            <div class="pt-2 mt-2 border-t border-current/10 text-[10px] font-medium tabular-nums">
-              <span id="meta-standard-time">約10分</span>・<span id="meta-standard-count">23</span>種
+            <div class="pt-2 mt-2 border-t border-current/15 text-[10px] font-bold tabular-nums">
+              <span id="meta-standard-time">約11分</span>・<span id="meta-standard-count">24</span>種
             </div>
           </button>
 
           <!-- 15 min DEEP -->
-          <button type="button" id="course-card-deep" onclick="selectCourse('deep')" class="course-card text-left p-3.5 rounded-2xl border-2 transition-all flex flex-col justify-between min-h-[126px]">
+          <button type="button" id="course-card-deep" onclick="selectCourse('deep')" class="course-card text-left p-3 rounded-3xl border-2 transition-all flex flex-col justify-between min-h-[130px]">
             <div>
-              <span class="font-display text-[10px] font-bold tracking-widest uppercase block mb-0.5 opacity-80">DEEP</span>
+              <span class="font-display text-[10px] font-bold tracking-wider uppercase block mb-0.5 opacity-80">DEEP</span>
               <div class="flex items-baseline gap-0.5">
-                <span class="font-display text-2xl font-extrabold leading-none">15</span>
-                <span class="font-display text-xs font-semibold">min</span>
+                <span class="font-display text-2xl font-bold leading-none">15</span>
+                <span class="font-display text-xs font-bold">min</span>
               </div>
-              <p class="text-[10px] mt-1.5 leading-tight opacity-75">休日・じっくり強化</p>
+              <p class="text-[10px] font-bold mt-1.5 leading-tight opacity-85">じっくり強化なのだ</p>
             </div>
-            <div class="pt-2 mt-2 border-t border-current/10 text-[10px] font-medium tabular-nums">
-              <span id="meta-deep-time">約15分</span>・<span id="meta-deep-count">23</span>種
+            <div class="pt-2 mt-2 border-t border-current/15 text-[10px] font-bold tabular-nums">
+              <span id="meta-deep-time">約15分</span>・<span id="meta-deep-count">24</span>種
             </div>
           </button>
         </div>
@@ -224,273 +323,296 @@
 
       <!-- Start CTA Button -->
       <section>
-        <button type="button" onclick="startWorkout()" class="w-full py-4 px-6 rounded-2xl bg-lavender-400 hover:bg-lavender-500 active:scale-[0.98] text-white font-bold text-base shadow-glow transition-all flex items-center justify-center gap-2.5">
+        <button type="button" onclick="startWorkout()" class="btn-pop w-full py-4 px-6 rounded-[24px] bg-gradient-to-r from-berry-400 to-berry-500 hover:from-berry-500 hover:to-berry-600 text-white font-extrabold text-base border-2 border-berry-600/30 shadow-pop-pink transition-all flex items-center justify-center gap-2.5">
           <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
             <path d="M8 5v14l11-7z"/>
           </svg>
-          <span id="start-btn-label">10 min STANDARD をはじめる</span>
+          <span id="start-btn-label">10 min STANDARD をはじめるのだ！</span>
         </button>
-        <p class="text-center text-[11px] text-slate-400 mt-2">
-          好きな音楽を流しながら使えます（BGMなし・音声ガイドのみ）
+        <p class="text-center text-[11px] font-bold text-cocoa-700/80 mt-2.5">
+          ♪ 好きな音楽を流しながらでも使えるのだ（ずんだもん音声ガイド付き）
         </p>
       </section>
 
-      <!-- 63-Day Heatmap Preview -->
-      <section class="bg-white rounded-2xl p-4 shadow-card border border-slate-100">
+      <!-- 64-Day Heatmap Preview -->
+      <section class="bg-white rounded-[26px] p-4 shadow-card border-2 border-zunda-200">
         <div class="flex items-center justify-between mb-3">
           <div>
-            <h2 class="text-sm font-bold text-navy-800">63日間のあしあと</h2>
-            <p class="text-[11px] text-slate-400">2026/12/21 〜 2027/02/21</p>
+            <h2 class="text-sm font-extrabold text-cocoa-900 flex items-center gap-1">
+              <span>🌱</span> <span id="home-heatmap-title">64日間のあしあと</span>
+            </h2>
+            <p class="text-[11px] font-bold text-cocoa-700/70">2026/12/20 〜 2027/02/21（日本時間）</p>
           </div>
-          <button type="button" onclick="switchTab('log')" class="text-xs font-semibold text-lavender-600 py-1 px-2 rounded-lg hover:bg-lavender-50 transition-colors">
-            くわしく
+          <button type="button" onclick="switchTab('log')" class="text-xs font-extrabold text-zunda-700 bg-zunda-100 hover:bg-zunda-200 py-1 px-3 rounded-full transition-colors">
+            くわしく →
           </button>
         </div>
-        <div id="home-heatmap" class="grid grid-cols-9 gap-1.5">
-          <!-- Populated by JS (9 columns x 7 rows or 7 cols x 9 rows - 9x7 looks compact and sleek on home) -->
+        <div id="home-heatmap" class="grid grid-cols-8 gap-1.5">
+          <!-- Populated by JS (8 cols x 8 rows = 64 days) -->
         </div>
-        <div class="flex items-center justify-end gap-3 mt-3 text-[10px] text-slate-400">
-          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-100"></span>未実施</span>
-          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-lavender-200"></span>5分</span>
-          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-lavender-400"></span>10分</span>
-          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-lavender-700"></span>15分</span>
+        <div class="flex items-center justify-end gap-3 mt-3 text-[10px] font-bold text-cocoa-700/80">
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-md bg-zunda-50 border border-zunda-200"></span>まだ</span>
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-md bg-zunda-200"></span>5分</span>
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-md bg-zunda-400"></span>10分</span>
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-md bg-berry-400"></span>15分</span>
         </div>
       </section>
+
+      <!-- VOICEVOX Credit -->
+      <footer class="text-center text-[10px] font-bold text-cocoa-700/60 pb-2">
+        音声：VOICEVOX:ずんだもん
+      </footer>
 
     </main>
 
     <!-- ==================== TAB 2: LOG ==================== -->
-    <main id="view-log" class="hidden flex-1 px-5 pt-6 pb-safe space-y-5 animate-fade-in">
-      <header>
-        <p class="font-display text-[11px] font-bold tracking-[0.2em] text-lavender-500 uppercase">Training Calendar</p>
-        <h1 class="text-xl font-bold text-navy-900">63日間の記録</h1>
+    <main id="view-log" class="hidden flex-1 px-4 pt-5 pb-safe space-y-4 animate-fade-in">
+      <header class="bg-white/90 rounded-3xl px-4 py-3.5 border-2 border-zunda-200 shadow-card">
+        <p class="font-display text-[10px] font-bold tracking-[0.18em] text-berry-500 uppercase">★ TRAINING CALENDAR ★</p>
+        <h1 class="text-lg font-extrabold text-cocoa-900">64日間のずんだスタンプ帳なのだ！</h1>
       </header>
 
-      <!-- Heatmap Card (9 weeks x 7 days: Mon-Sun) -->
-      <section class="bg-white rounded-3xl p-5 shadow-card border border-slate-100">
+      <!-- Heatmap Card (Mon-Sun grid starting with 2026-12-20 Sun) -->
+      <section class="bg-white rounded-[28px] p-4 shadow-card border-2 border-zunda-200">
         <div class="flex items-center justify-between mb-3">
-          <span class="text-xs font-bold text-navy-800">2026.12.21 - 2027.02.21</span>
-          <span id="log-rate-badge" class="font-display text-xs font-bold px-2.5 py-0.5 rounded-full bg-lavender-50 text-lavender-600">
-            0 / 63 (0%)
+          <span class="text-xs font-extrabold text-cocoa-800">2026.12.20 - 2027.02.21</span>
+          <span id="log-rate-badge" class="font-display text-xs font-bold px-3 py-0.5 rounded-full bg-zunda-100 text-zunda-700 border border-zunda-300">
+            0 / 64 (0%)
           </span>
         </div>
 
         <!-- Day of week header -->
-        <div class="grid grid-cols-7 gap-2 text-center text-[10px] font-semibold text-slate-400 mb-2">
-          <div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div>土</div><div class="text-gold-600">日</div>
+        <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-extrabold text-cocoa-700/80 mb-2">
+          <div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div class="text-skyz-500">土</div><div class="text-berry-500">日</div>
         </div>
 
-        <!-- 63 cells -->
-        <div id="log-heatmap" class="grid grid-cols-7 gap-2">
+        <!-- Calendar cells (with leading spacers so 12/20 sits under Sun) -->
+        <div id="log-heatmap" class="grid grid-cols-7 gap-1.5">
           <!-- Populated by JS -->
         </div>
 
-        <div class="flex items-center justify-between mt-4 pt-3 border-t border-slate-100 text-[10px] text-slate-500">
-          <span>日付をタップして詳細を表示</span>
+        <div class="flex items-center justify-between mt-4 pt-3 border-t-2 border-dashed border-zunda-100 text-[10px] font-bold text-cocoa-700/80">
+          <span>日付をタップしてチェックなのだ！</span>
           <div class="flex items-center gap-2">
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-lavender-200"></span>5m</span>
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-lavender-400"></span>10m</span>
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-lavender-700"></span>15m</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-zunda-200"></span>5m</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-zunda-400"></span>10m</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-berry-400"></span>15m</span>
           </div>
         </div>
       </section>
 
       <!-- Selected Day Detail Card -->
-      <section id="log-detail-card" class="bg-white rounded-3xl p-5 shadow-card border border-slate-100">
+      <section id="log-detail-card" class="bg-white rounded-[28px] p-5 shadow-card border-2 border-zunda-200">
         <div class="flex items-center justify-between mb-3">
-          <h2 id="log-detail-date" class="font-display text-base font-bold text-navy-900">日付を選択してください</h2>
-          <span id="log-detail-badge" class="hidden text-[11px] font-bold px-2.5 py-0.5 rounded-full"></span>
+          <h2 id="log-detail-date" class="font-display text-base font-bold text-cocoa-900">日付をえらぶのだ！</h2>
+          <span id="log-detail-badge" class="hidden text-[11px] font-extrabold px-2.5 py-0.5 rounded-full"></span>
         </div>
-        <div id="log-detail-body" class="text-sm text-slate-500">
-          上のカレンダーからマスをタップすると、その日のコンディションやメモを確認できます。
+        <div id="log-detail-body" class="text-sm text-cocoa-700">
+          上のカレンダーからマスをタップすると、その日のコンディションやメモが見られるのだ！
         </div>
       </section>
     </main>
 
     <!-- ==================== TAB 3: SUMMARY (お守り) ==================== -->
-    <main id="view-summary" class="hidden flex-1 px-5 pt-6 pb-safe space-y-5 animate-fade-in">
-      <header>
-        <p class="font-display text-[11px] font-bold tracking-[0.2em] text-gold-600 uppercase">Confidence Charm</p>
-        <h1 class="text-xl font-bold text-navy-900">本番のためのお守り</h1>
-        <p class="text-xs text-slate-500 mt-1">これまで積み上げてきた努力の証。自信を持ってマットに立とう。</p>
+    <main id="view-summary" class="hidden flex-1 px-4 pt-5 pb-safe space-y-4 animate-fade-in">
+      <header class="bg-white/90 rounded-3xl px-4 py-3.5 border-2 border-zunda-200 shadow-card">
+        <p class="font-display text-[10px] font-bold tracking-[0.18em] text-lemon-500 uppercase">★ CONFIDENCE CHARM ★</p>
+        <h1 class="text-lg font-extrabold text-cocoa-900">本番のためのお守りなのだ！</h1>
+        <p class="text-xs font-bold text-cocoa-700/80 mt-0.5">これまで積み上げた努力のあかしなのだ！自信を持ってマットに立つのだ！</p>
       </header>
 
       <!-- Big Stats Card -->
-      <section class="rounded-3xl bg-gradient-to-br from-navy-800 to-navy-900 text-white p-6 shadow-soft space-y-5">
-        <div class="text-center pb-4 border-b border-white/10">
-          <p class="text-xs text-lavender-300 font-medium tracking-wider mb-1">累計ストレッチ時間</p>
+      <section class="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-zunda-400 via-zunda-500 to-zunda-600 text-white p-6 border-2 border-zunda-700/20 shadow-pop-strong space-y-5">
+        <div class="absolute -top-10 -left-10 w-32 h-32 rounded-full bg-lemon-200/30 blur-xl pointer-events-none"></div>
+        <div class="text-center pb-4 border-b border-white/25 relative z-10">
+          <p class="text-xs text-lemon-100 font-extrabold tracking-wider mb-1">✨ 累計ストレッチ時間 ✨</p>
           <div class="flex items-baseline justify-center gap-1.5">
-            <span id="summary-total-min" class="font-display text-5xl font-extrabold tabular-nums">0</span>
-            <span class="text-sm font-medium text-slate-300">分</span>
+            <span id="summary-total-min" class="font-display text-5xl font-bold tabular-nums drop-shadow-sm">0</span>
+            <span class="text-base font-extrabold text-white">分</span>
           </div>
-          <p id="summary-total-hours" class="text-[11px] text-slate-400 mt-1">（約 0.0 時間）</p>
+          <p id="summary-total-hours" class="text-xs font-bold text-zunda-100 mt-1">（約 0.0 時間なのだ！）</p>
         </div>
 
-        <div class="grid grid-cols-2 gap-4 text-center">
-          <div class="bg-white/5 rounded-2xl p-3">
-            <p class="text-[11px] text-slate-400 mb-0.5">達成日数</p>
+        <div class="grid grid-cols-2 gap-3 text-center relative z-10">
+          <div class="bg-white/20 backdrop-blur-xs rounded-2xl p-3 border border-white/25">
+            <p class="text-[11px] font-bold text-zunda-50 mb-0.5">達成日数</p>
             <p class="font-display text-2xl font-bold tabular-nums">
-              <span id="summary-days">0</span><span class="text-xs text-slate-400 font-normal"> / 63日</span>
+              <span id="summary-days">0</span><span id="summary-total-days" class="text-xs text-zunda-100 font-bold"> / 64日</span>
             </p>
           </div>
-          <div class="bg-white/5 rounded-2xl p-3">
-            <p class="text-[11px] text-slate-400 mb-0.5">達成率</p>
-            <p class="font-display text-2xl font-bold text-gold-500 tabular-nums">
-              <span id="summary-rate">0</span><span class="text-sm font-semibold">%</span>
+          <div class="bg-white/20 backdrop-blur-xs rounded-2xl p-3 border border-white/25">
+            <p class="text-[11px] font-bold text-zunda-50 mb-0.5">達成率</p>
+            <p class="font-display text-2xl font-bold text-lemon-200 tabular-nums">
+              <span id="summary-rate">0</span><span class="text-sm font-bold">%</span>
             </p>
           </div>
         </div>
       </section>
 
       <!-- Course Breakdown -->
-      <section class="bg-white rounded-3xl p-5 shadow-card border border-slate-100">
-        <h2 class="text-sm font-bold text-navy-800 mb-3">コース別の実施回数</h2>
+      <section class="bg-white rounded-[28px] p-5 shadow-card border-2 border-zunda-200">
+        <h2 class="text-sm font-extrabold text-cocoa-900 mb-3">🎯 コース別の実施回数</h2>
         <div class="grid grid-cols-3 gap-2.5 text-center">
-          <div class="p-3 rounded-2xl bg-lavender-50 border border-lavender-100">
-            <p class="font-display text-[10px] font-bold text-lavender-500 uppercase">QUICK 5m</p>
-            <p id="summary-count-quick" class="font-display text-2xl font-extrabold text-navy-800 mt-1 tabular-nums">0</p>
-            <p class="text-[10px] text-slate-500">回</p>
+          <div class="p-3 rounded-2xl bg-zunda-50 border-2 border-zunda-200">
+            <p class="font-display text-[10px] font-bold text-zunda-600 uppercase">QUICK 5m</p>
+            <p id="summary-count-quick" class="font-display text-2xl font-bold text-cocoa-900 mt-1 tabular-nums">0</p>
+            <p class="text-[10px] font-bold text-cocoa-700/70">回</p>
           </div>
-          <div class="p-3 rounded-2xl bg-lavender-100/70 border border-lavender-200">
-            <p class="font-display text-[10px] font-bold text-lavender-600 uppercase">STANDARD 10m</p>
-            <p id="summary-count-standard" class="font-display text-2xl font-extrabold text-navy-800 mt-1 tabular-nums">0</p>
-            <p class="text-[10px] text-slate-500">回</p>
+          <div class="p-3 rounded-2xl bg-lemon-50 border-2 border-lemon-200">
+            <p class="font-display text-[10px] font-bold text-lemon-500 uppercase">STANDARD</p>
+            <p id="summary-count-standard" class="font-display text-2xl font-bold text-cocoa-900 mt-1 tabular-nums">0</p>
+            <p class="text-[10px] font-bold text-cocoa-700/70">回</p>
           </div>
-          <div class="p-3 rounded-2xl bg-navy-800/5 border border-slate-200">
-            <p class="font-display text-[10px] font-bold text-lavender-700 uppercase">DEEP 15m</p>
-            <p id="summary-count-deep" class="font-display text-2xl font-extrabold text-navy-800 mt-1 tabular-nums">0</p>
-            <p class="text-[10px] text-slate-500">回</p>
+          <div class="p-3 rounded-2xl bg-berry-50 border-2 border-berry-200">
+            <p class="font-display text-[10px] font-bold text-berry-500 uppercase">DEEP 15m</p>
+            <p id="summary-count-deep" class="font-display text-2xl font-bold text-cocoa-900 mt-1 tabular-nums">0</p>
+            <p class="text-[10px] font-bold text-cocoa-700/70">回</p>
           </div>
         </div>
       </section>
 
       <!-- Past Memos Timeline -->
-      <section class="space-y-3">
-        <h2 class="text-sm font-bold text-navy-800 px-1">自分のがんばりメモ</h2>
+      <section class="space-y-2.5">
+        <h2 class="text-sm font-extrabold text-cocoa-900 px-1">📝 自分のがんばりメモなのだ</h2>
         <div id="summary-memo-list" class="space-y-2.5">
           <!-- Populated by JS -->
         </div>
       </section>
+
+      <footer class="text-center text-[10px] font-bold text-cocoa-700/60 pb-2">
+        音声：VOICEVOX:ずんだもん
+      </footer>
     </main>
 
     <!-- ==================== BOTTOM NAVIGATION ==================== -->
-    <nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/90 backdrop-blur-md border-t border-slate-200/80 z-30 nav-safe">
-      <div class="grid grid-cols-3 h-16">
-        <button type="button" onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center justify-center gap-1 text-lavender-500 transition-colors">
+    <nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto px-4 pb-3 pt-1 z-30 nav-safe pointer-events-none">
+      <div class="pointer-events-auto bg-white/95 backdrop-blur-md border-2 border-zunda-300 rounded-full shadow-card grid grid-cols-3 h-16 px-2">
+        <button type="button" onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center justify-center gap-0.5 text-zunda-600 transition-all">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
           </svg>
-          <span class="text-[10px] font-bold">今日</span>
+          <span class="text-[10px] font-extrabold">今日</span>
         </button>
-        <button type="button" onclick="switchTab('log')" id="nav-log" class="flex flex-col items-center justify-center gap-1 text-slate-400 transition-colors">
+        <button type="button" onclick="switchTab('log')" id="nav-log" class="flex flex-col items-center justify-center gap-0.5 text-cocoa-700/50 transition-all">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
           </svg>
-          <span class="text-[10px] font-bold">記録</span>
+          <span class="text-[10px] font-extrabold">記録</span>
         </button>
-        <button type="button" onclick="switchTab('summary')" id="nav-summary" class="flex flex-col items-center justify-center gap-1 text-slate-400 transition-colors">
+        <button type="button" onclick="switchTab('summary')" id="nav-summary" class="flex flex-col items-center justify-center gap-0.5 text-cocoa-700/50 transition-all">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
           </svg>
-          <span class="text-[10px] font-bold">お守り</span>
+          <span class="text-[10px] font-extrabold">お守り</span>
         </button>
       </div>
     </nav>
 
     <!-- ==================== OVERLAY: TIMER SCREEN ==================== -->
-    <div id="view-timer" class="hidden fixed inset-0 max-w-md mx-auto bg-white z-40 flex flex-col justify-between p-6">
-      
+    <div id="view-timer" class="hidden fixed inset-0 max-w-md mx-auto bg-base z-40 flex flex-col justify-between p-5 overflow-y-auto">
+
       <!-- Timer Top Bar -->
       <div class="flex items-center justify-between">
-        <button type="button" onclick="requestExitTimer()" class="p-2.5 -ml-2 rounded-xl text-slate-500 hover:bg-slate-100 transition-colors" aria-label="終了">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        <button type="button" onclick="requestExitTimer()" class="p-2.5 rounded-2xl bg-white border-2 border-zunda-200 text-cocoa-800 hover:bg-zunda-50 transition-colors shadow-sm" aria-label="終了">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
           </svg>
         </button>
 
-        <div class="text-center">
-          <p id="timer-course-name" class="font-display text-[11px] font-bold tracking-widest text-lavender-500 uppercase">STANDARD</p>
-          <p id="timer-step-counter" class="font-display text-sm font-bold text-navy-800 tabular-nums">1 / 23</p>
+        <div class="text-center bg-white px-4 py-1.5 rounded-full border-2 border-zunda-200 shadow-sm">
+          <p id="timer-course-name" class="font-display text-[10px] font-bold tracking-widest text-zunda-600 uppercase leading-none">STANDARD</p>
+          <p id="timer-step-counter" class="font-display text-sm font-bold text-cocoa-900 tabular-nums leading-tight">1 / 24</p>
         </div>
 
         <!-- Audio Toggles -->
-        <div class="flex items-center gap-1">
-          <button type="button" id="btn-toggle-voice" onclick="toggleVoice()" class="p-2 rounded-xl text-xs font-bold transition-colors" aria-label="音声ガイド">
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="btn-toggle-voice" onclick="toggleVoice()" class="p-2.5 rounded-2xl border-2 text-xs font-bold transition-colors" aria-label="ずんだもん音声ガイド">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
             </svg>
           </button>
-          <button type="button" id="btn-toggle-sfx" onclick="toggleSfx()" class="p-2 rounded-xl text-xs font-bold transition-colors" aria-label="効果音">
+          <button type="button" id="btn-toggle-sfx" onclick="toggleSfx()" class="p-2.5 rounded-2xl border-2 text-xs font-bold transition-colors" aria-label="効果音">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
             </svg>
           </button>
         </div>
       </div>
 
       <!-- Overall Linear Progress Bar -->
-      <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mt-3">
-        <div id="timer-overall-bar" class="h-full bg-lavender-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+      <div class="w-full h-3 bg-white border-2 border-zunda-200 rounded-full overflow-hidden mt-3 p-0.5">
+        <div id="timer-overall-bar" class="h-full bg-gradient-to-r from-zunda-400 via-lemon-400 to-berry-400 rounded-full transition-all duration-300" style="width: 0%"></div>
       </div>
 
       <!-- Timer Center Content -->
-      <div class="flex-1 flex flex-col items-center justify-center text-center my-4">
-        
+      <div class="flex-1 flex flex-col items-center justify-center text-center my-3">
+
         <!-- Status Badge (WORK / NEXT UP) -->
-        <span id="timer-status-badge" class="px-3.5 py-1 rounded-full font-display text-xs font-bold tracking-[0.15em] uppercase mb-3 bg-lavender-100 text-lavender-600">
+        <span id="timer-status-badge" class="px-4 py-1 rounded-full font-display text-xs font-bold tracking-[0.12em] uppercase mb-2 bg-zunda-100 text-zunda-700 border-2 border-zunda-300">
           STRETCH
         </span>
 
         <!-- Exercise Title -->
-        <h2 id="timer-title" class="text-2xl sm:text-3xl font-extrabold text-navy-900 leading-tight px-2 mb-6 min-h-[2.2em] flex items-center justify-center">
-          フレックス / ポイント
+        <h2 id="timer-title" class="text-2xl sm:text-3xl font-black text-cocoa-900 leading-tight px-2 mb-4 min-h-[2em] flex items-center justify-center">
+          手首の柔軟・手の平
         </h2>
 
         <!-- Large SVG Circular Progress Ring -->
-        <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
+        <div class="relative w-60 h-60 sm:w-64 sm:h-64 flex items-center justify-center bg-white rounded-full shadow-card border-4 border-zunda-100">
           <svg class="w-full h-full -rotate-90 transform" viewBox="0 0 220 220">
             <!-- Background track -->
-            <circle cx="110" cy="110" r="96" stroke="#F1F5F9" stroke-width="12" fill="none" />
+            <circle cx="110" cy="110" r="96" stroke="#E2F8D5" stroke-width="14" fill="none" />
             <!-- Progress ring -->
-            <circle id="timer-ring-progress" cx="110" cy="110" r="96" stroke="#8B7EC8" stroke-width="12" stroke-linecap="round" fill="none" stroke-dasharray="603.185" stroke-dashoffset="0" />
+            <circle id="timer-ring-progress" cx="110" cy="110" r="96" stroke="#5EC23B" stroke-width="14" stroke-linecap="round" fill="none" stroke-dasharray="603.185" stroke-dashoffset="0" />
           </svg>
           <div class="absolute inset-0 flex flex-col items-center justify-center">
-            <span id="timer-seconds" class="font-display text-7xl sm:text-8xl font-extrabold text-navy-900 tracking-tighter tabular-nums leading-none">
+            <span id="timer-seconds" class="font-display text-7xl font-bold text-cocoa-900 tracking-tighter tabular-nums leading-none">
               20
             </span>
-            <span id="timer-unit" class="font-display text-xs font-semibold text-slate-400 tracking-widest uppercase mt-2">
+            <span id="timer-unit" class="font-display text-xs font-bold text-zunda-600 tracking-widest uppercase mt-2">
               SECONDS
             </span>
           </div>
+          <!-- Mini cheering Zundamon on corner -->
+          <svg class="absolute -bottom-2 -right-2 w-14 h-14 animate-floaty drop-shadow" viewBox="0 0 100 100"><use href="#zunda-fairy-svg"/></svg>
         </div>
 
-        <!-- Key Point Box -->
-        <div id="timer-point-box" class="mt-6 w-full bg-slate-50 border border-slate-100 rounded-2xl p-4 min-h-[84px] flex flex-col items-center justify-center">
-          <p id="timer-point" class="text-sm font-medium text-navy-800 leading-relaxed">
-            つま先を上に引く・まっすぐ伸ばすを交互にリズムよく
+        <!-- Reps Manual Complete Button (Shown ONLY for reps exercises during work phase) -->
+        <div id="reps-complete-wrap" class="hidden mt-4 w-full">
+          <button type="button" id="btn-reps-complete" onclick="completeRepsStep()" class="btn-pop w-full py-4 px-6 rounded-[24px] bg-gradient-to-r from-berry-400 to-berry-500 hover:from-berry-500 hover:to-berry-600 text-white font-black text-lg border-2 border-berry-600/30 shadow-pop-pink transition-all flex items-center justify-center gap-2 animate-pop">
+            <span>✨</span>
+            <span>できたのだ</span>
+            <span>✨</span>
+          </button>
+        </div>
+
+        <!-- Key Point Speech Box -->
+        <div id="timer-point-box" class="mt-4 w-full bg-white border-2 border-zunda-200 rounded-3xl p-4 min-h-[76px] flex flex-col items-center justify-center shadow-sm">
+          <p id="timer-point" class="text-sm font-bold text-cocoa-900 leading-relaxed">
+            指は自分の方を向けて、ゆっくり伸ばすのだ！
           </p>
-          <p id="timer-parent-note" class="hidden text-xs font-semibold text-gold-600 mt-1.5">
-            ※保護者は肩甲骨辺りを優しく押してサポート
+          <p id="timer-parent-note" class="hidden text-xs font-extrabold text-berry-500 mt-1.5 bg-berry-50 px-3 py-1 rounded-full">
+            ※保護者は肩甲骨辺りを優しく押してサポートなのだ！
           </p>
         </div>
 
       </div>
 
       <!-- Timer Bottom Controls -->
-      <div class="pb-4 space-y-4">
-        <!-- Next Up Hint (during work) -->
-        <div id="timer-next-hint" class="text-center text-xs text-slate-400 h-4 truncate">
-          次：手首の柔軟・手の平
+      <div class="pb-3 space-y-3">
+        <!-- Next Up Hint -->
+        <div id="timer-next-hint" class="text-center text-xs font-extrabold text-cocoa-700/80 h-4 truncate">
+          次：手首の柔軟・手の甲なのだ！
         </div>
 
         <div class="flex items-center justify-center gap-6">
-          <button type="button" onclick="prevStep()" class="w-14 h-14 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-navy-800 flex items-center justify-center transition-all" aria-label="前の種目">
+          <button type="button" onclick="prevStep()" class="w-14 h-14 rounded-2xl bg-white border-2 border-zunda-200 hover:bg-zunda-50 active:scale-95 text-cocoa-800 flex items-center justify-center transition-all shadow-sm" aria-label="前の種目">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12.066 11.2a1 1 0 000 1.6l5.334 4A1 1 0 0019 16V8a1 1 0 00-1.6-.8l-5.333 4zM4.066 11.2a1 1 0 000 1.6l5.334 4A1 1 0 0011 16V8a1 1 0 00-1.6-.8l-5.334 4z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M12.066 11.2a1 1 0 000 1.6l5.334 4A1 1 0 0019 16V8a1 1 0 00-1.6-.8l-5.333 4zM4.066 11.2a1 1 0 000 1.6l5.334 4A1 1 0 0011 16V8a1 1 0 00-1.6-.8l-5.334 4z"/>
             </svg>
           </button>
 
-          <button type="button" id="btn-pause-resume" onclick="togglePause()" class="w-20 h-20 rounded-3xl bg-navy-800 hover:bg-navy-900 active:scale-95 text-white shadow-soft flex items-center justify-center transition-all" aria-label="一時停止">
+          <button type="button" id="btn-pause-resume" onclick="togglePause()" class="btn-pop w-20 h-20 rounded-3xl bg-zunda-500 hover:bg-zunda-600 text-white border-2 border-zunda-700/20 shadow-pop-strong flex items-center justify-center transition-all" aria-label="一時停止">
             <svg id="icon-pause" class="w-8 h-8 fill-current" viewBox="0 0 24 24">
               <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
             </svg>
@@ -499,9 +621,9 @@
             </svg>
           </button>
 
-          <button type="button" onclick="nextStep()" class="w-14 h-14 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-navy-800 flex items-center justify-center transition-all" aria-label="次の種目">
+          <button type="button" onclick="nextStep()" class="w-14 h-14 rounded-2xl bg-white border-2 border-zunda-200 hover:bg-zunda-50 active:scale-95 text-cocoa-800 flex items-center justify-center transition-all shadow-sm" aria-label="次の種目">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.933 12.8a1 1 0 000-1.6L6.6 7.2A1 1 0 005 8v8a1 1 0 001.6.8l5.333-4zM19.933 12.8a1 1 0 000-1.6l-5.333-4A1 1 0 0013 8v8a1 1 0 001.6.8l5.333-4z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M11.933 12.8a1 1 0 000-1.6L6.6 7.2A1 1 0 005 8v8a1 1 0 001.6.8l5.333-4zM19.933 12.8a1 1 0 000-1.6l-5.333-4A1 1 0 0013 8v8a1 1 0 001.6.8l5.333-4z"/>
             </svg>
           </button>
         </div>
@@ -509,27 +631,25 @@
     </div>
 
     <!-- ==================== OVERLAY: COMPLETION & LOG SCREEN ==================== -->
-    <div id="view-complete" class="hidden fixed inset-0 max-w-md mx-auto bg-base z-40 overflow-y-auto p-6">
-      <div class="min-h-full flex flex-col justify-between space-y-6 py-4">
-        
+    <div id="view-complete" class="hidden fixed inset-0 max-w-md mx-auto bg-base z-40 overflow-y-auto p-5">
+      <div class="min-h-full flex flex-col justify-between space-y-5 py-3">
+
         <div class="text-center space-y-2 pt-2">
-          <div class="w-16 h-16 mx-auto rounded-3xl bg-gold-100 text-gold-600 flex items-center justify-center mb-3 shadow-sm">
-            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-            </svg>
+          <div class="w-24 h-24 mx-auto rounded-full bg-lemon-100 border-4 border-zunda-300 flex items-center justify-center mb-2 shadow-card animate-floaty">
+            <svg class="w-20 h-20" viewBox="0 0 100 100"><use href="#zunda-fairy-svg"/></svg>
           </div>
-          <p class="font-display text-xs font-bold tracking-[0.2em] text-gold-600 uppercase">WELL DONE!</p>
-          <h2 class="text-2xl font-extrabold text-navy-900">お疲れさま！</h2>
-          <p class="text-sm text-slate-500">
-            <span id="complete-course-label" class="font-bold text-navy-800">10 min STANDARD</span>（<span id="complete-time-label">約10分</span>）を完了しました。
+          <p class="font-display text-xs font-bold tracking-[0.2em] text-berry-500 uppercase">★ WELL DONE! ★</p>
+          <h2 class="text-2xl font-black text-cocoa-900">おつかれさまなのだ！</h2>
+          <p class="text-sm font-bold text-cocoa-700">
+            <span id="complete-course-label" class="font-extrabold text-zunda-700">10 min STANDARD</span>（<span id="complete-time-label">約11分</span>）をやりきったのだ！えらいのだ！
           </p>
         </div>
 
         <!-- Condition Rating -->
-        <div class="bg-white rounded-3xl p-5 shadow-card border border-slate-100 space-y-4">
+        <div class="bg-white rounded-[28px] p-5 shadow-card border-2 border-zunda-200 space-y-4">
           <div>
-            <h3 class="text-sm font-bold text-navy-800">今日のコンディション <span class="text-[11px] font-normal text-slate-400">（任意）</span></h3>
-            <p class="text-[11px] text-slate-400 mt-0.5">それぞれの部位の感触をタップ</p>
+            <h3 class="text-sm font-extrabold text-cocoa-900">🌈 今日のコンディション <span class="text-[11px] font-bold text-cocoa-700/60">（任意）</span></h3>
+            <p class="text-[11px] font-bold text-cocoa-700/70 mt-0.5">それぞれの部位の感触をタップするのだ！</p>
           </div>
 
           <div class="space-y-3" id="condition-rows">
@@ -538,15 +658,15 @@
         </div>
 
         <!-- Memo Input -->
-        <div class="bg-white rounded-3xl p-5 shadow-card border border-slate-100 space-y-2">
-          <label for="complete-memo" class="block text-sm font-bold text-navy-800">ひとことメモ <span class="text-[11px] font-normal text-slate-400">（任意）</span></label>
-          <textarea id="complete-memo" rows="3" placeholder="例：今日は右の開脚が楽だった！肩もよく伸びた。" class="w-full rounded-2xl bg-slate-50 border border-slate-200 p-3 text-sm text-navy-800 placeholder:text-slate-400 focus:outline-none focus:border-lavender-400 focus:ring-2 focus:ring-lavender-100 transition-all resize-none"></textarea>
+        <div class="bg-white rounded-[28px] p-5 shadow-card border-2 border-zunda-200 space-y-2">
+          <label for="complete-memo" class="block text-sm font-extrabold text-cocoa-900">✏️ ひとことメモ <span class="text-[11px] font-bold text-cocoa-700/60">（任意）</span></label>
+          <textarea id="complete-memo" rows="3" placeholder="例：今日は右の開脚が楽だったのだ！肩もよく伸びたのだ！" class="w-full rounded-2xl bg-zunda-50/70 border-2 border-zunda-200 p-3 text-sm font-medium text-cocoa-900 placeholder:text-cocoa-700/40 focus:outline-none focus:border-zunda-400 focus:ring-2 focus:ring-zunda-200 transition-all resize-none"></textarea>
         </div>
 
         <!-- Save Button -->
-        <div class="pt-2">
-          <button type="button" onclick="saveWorkoutLog()" class="w-full py-4 rounded-2xl bg-navy-800 hover:bg-navy-900 active:scale-[0.98] text-white font-bold text-base shadow-soft transition-all">
-            記録を保存してホームへ
+        <div class="pt-1">
+          <button type="button" onclick="saveWorkoutLog()" class="btn-pop w-full py-4 rounded-[24px] bg-gradient-to-r from-zunda-400 to-zunda-500 hover:from-zunda-500 hover:to-zunda-600 text-white font-black text-base border-2 border-zunda-700/20 shadow-pop-strong transition-all">
+            記録を保存してホームへもどるのだ！
           </button>
         </div>
 
@@ -554,16 +674,16 @@
     </div>
 
     <!-- ==================== MODAL: MENU LIST ==================== -->
-    <div id="modal-menu" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-navy-900/50 backdrop-blur-xs">
-      <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl max-h-[82vh] flex flex-col overflow-hidden shadow-2xl animate-fade-in">
-        <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+    <div id="modal-menu" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-cocoa-900/50 backdrop-blur-xs">
+      <div class="w-full max-w-md bg-white rounded-t-[32px] sm:rounded-[32px] max-h-[84vh] flex flex-col overflow-hidden shadow-2xl border-t-4 sm:border-4 border-zunda-300 animate-fade-in">
+        <div class="flex items-center justify-between px-5 py-4 border-b-2 border-zunda-100 bg-zunda-50/70">
           <div>
-            <h3 id="modal-menu-title" class="text-base font-bold text-navy-900">メニュー一覧</h3>
-            <p id="modal-menu-subtitle" class="text-xs text-slate-500">インターバル4秒含む</p>
+            <h3 id="modal-menu-title" class="text-base font-extrabold text-cocoa-900">メニュー一覧なのだ！</h3>
+            <p id="modal-menu-subtitle" class="text-xs font-bold text-cocoa-700/80">インターバル4秒含む</p>
           </div>
-          <button type="button" onclick="closeMenuModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 transition-colors">
+          <button type="button" onclick="closeMenuModal()" class="p-2 rounded-2xl bg-white border border-zunda-200 text-cocoa-700 hover:bg-zunda-100 transition-colors">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
             </svg>
           </button>
         </div>
@@ -574,15 +694,15 @@
     </div>
 
     <!-- ==================== MODAL: CONFIRM EXIT ==================== -->
-    <div id="modal-confirm-exit" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-navy-900/50 backdrop-blur-xs px-6">
-      <div class="w-full max-w-xs bg-white rounded-3xl p-6 text-center shadow-2xl space-y-4 animate-fade-in">
-        <h3 class="text-base font-bold text-navy-900">トレーニングを終了しますか？</h3>
-        <p class="text-xs text-slate-500 leading-relaxed">途中でやめると、今回の記録は保存されません。</p>
+    <div id="modal-confirm-exit" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-cocoa-900/50 backdrop-blur-xs px-6">
+      <div class="w-full max-w-xs bg-white rounded-[28px] p-6 text-center shadow-2xl border-4 border-zunda-200 space-y-4 animate-fade-in">
+        <h3 class="text-base font-extrabold text-cocoa-900">トレーニングをやめるのだ？</h3>
+        <p class="text-xs font-bold text-cocoa-700/80 leading-relaxed">途中でやめると、今回の記録は保存されないのだ…</p>
         <div class="grid grid-cols-2 gap-2.5 pt-1">
-          <button type="button" onclick="cancelExitTimer()" class="py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-navy-800 transition-colors">
-            続ける
+          <button type="button" onclick="cancelExitTimer()" class="py-3 rounded-2xl bg-zunda-100 hover:bg-zunda-200 text-xs font-extrabold text-zunda-800 transition-colors">
+            続けるのだ！
           </button>
-          <button type="button" onclick="confirmExitTimer()" class="py-3 rounded-xl bg-rose-500 hover:bg-rose-600 text-xs font-bold text-white transition-colors">
+          <button type="button" onclick="confirmExitTimer()" class="py-3 rounded-2xl bg-berry-400 hover:bg-berry-500 text-xs font-extrabold text-white transition-colors">
             終了する
           </button>
         </div>
@@ -590,8 +710,8 @@
     </div>
 
     <!-- ==================== TOAST MESSAGE ==================== -->
-    <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-navy-900 text-white text-xs font-semibold shadow-lg transition-all">
-      記録を保存しました！
+    <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-cocoa-900 text-lemon-200 text-xs font-extrabold shadow-lg border-2 border-zunda-400 transition-all whitespace-nowrap">
+      記録を保存したのだ！✨
     </div>
 
   </div>
@@ -601,13 +721,14 @@
        1. CONSTANTS & MENU DATA
        ========================================================================== */
     const TARGET_DATE_STR = '2027-02-21';
-    const CAMP_START_STR = '2026-12-21'; // 63 days: 2026-12-21 (Mon) to 2027-02-21 (Sun)
+    const CAMP_START_STR = '2026-12-20'; // 64 days: 2026-12-20 (Sun) to 2027-02-21 (Sun)
     const STORAGE_KEY_LOGS = 'gym_stretch_logs_v1';
     const STORAGE_KEY_SETTINGS = 'gym_stretch_settings_v1';
     const RING_CIRCUMFERENCE = 2 * Math.PI * 96; // 603.185
+    const JST_TIMEZONE = 'Asia/Tokyo';
 
     const COURSE_META = {
-      quick:    { id: 'quick',    label: '5 min QUICK',    short: 'QUICK',    interval: 5, tier: 1 },
+      quick:    { id: 'quick',    label: '5 min QUICK',     short: 'QUICK',    interval: 5, tier: 1 },
       standard: { id: 'standard', label: '10 min STANDARD', short: 'STANDARD', interval: 4, tier: 2 },
       deep:     { id: 'deep',     label: '15 min DEEP',     short: 'DEEP',     interval: 4, tier: 3 },
     };
@@ -619,57 +740,207 @@
       { key: 'core',       label: '体幹' },
     ];
 
-    // All 25 steps (17 exercises split into left/right/front/palm/back)
+    // 24 steps:
+    // - Removed standalone "フレックス / ポイント"
+    // - Split "前屈" into "前屈（フレックス）" and "前屈（ポイント）"
+    // - Changed "足抜き" to reps mode (type: 'reps', reps: 3, estimatedSec: 30)
+    // - All points and voice scripts in Zundamon's speaking style
     const EXERCISES = [
-      { id: 1,  category: '足・手首',   title: 'フレックス / ポイント',         point: 'つま先を上に引く・まっすぐ伸ばすを交互にリズムよく', quick: 15, standard: 20, deep: 30, parentOnly: false },
-      { id: 2,  category: '足・手首',   title: '手首の柔軟・手の平',           point: '指は自分の方を向け、ゆっくり伸ばす', quick: 10, standard: 15, deep: 20, parentOnly: false },
-      { id: 3,  category: '足・手首',   title: '手首の柔軟・手の甲',           point: '手の甲を地面に着け、無理せず伸ばす', quick: 10, standard: 15, deep: 20, parentOnly: false },
-      { id: 4,  category: '脚・股関節', title: '前屈',                         point: '膝をしっかり伸ばしたまま倒す', quick: 20, standard: 30, deep: 45, parentOnly: false },
-      { id: 5,  category: '脚・股関節', title: '股関節',                       point: '足裏を合わせ、膝が床につくように開く', quick: 20, standard: 30, deep: 45, parentOnly: false },
-      { id: 6,  category: '脚・股関節', title: '横開脚・右',                   point: '膝は上向き、つま先を伸ばして右へ', quick: 15, standard: 20, deep: 35, parentOnly: false },
-      { id: 7,  category: '脚・股関節', title: '横開脚・左',                   point: '膝は上向き、つま先を伸ばして左へ', quick: 15, standard: 20, deep: 35, parentOnly: false },
-      { id: 8,  category: '脚・股関節', title: '横開脚・前',                   point: '膝が内側に倒れないように前へ倒す', quick: 15, standard: 20, deep: 35, parentOnly: false },
-      { id: 9,  category: '脚・股関節', title: '前後開脚・右前',               point: '前後の足の向きをまっすぐに', quick: 20, standard: 30, deep: 45, parentOnly: false },
-      { id: 10, category: '脚・股関節', title: '前後開脚・左前',               point: '骨盤をまっすぐ前に向ける意識で', quick: 20, standard: 30, deep: 45, parentOnly: false },
-      { id: 11, category: '肩',         title: '肩：長座から後ろへ',           point: '手は広げすぎず肩幅と同じ。ゆっくり伸ばす', quick: 0,  standard: 30, deep: 45, parentOnly: false },
-      { id: 12, category: '肩',         title: '肩：ねこポーズ',               point: '手を伸ばしお尻を高く。脇が地面に着くように', parentNote: '※保護者は肩甲骨辺りを優しく押してサポート', quick: 20, standard: 30, deep: 45, parentOnly: false },
-      { id: 13, category: '肩',         title: '肩：壁・床で伸ばす（右）',     point: 'いろいろな角度で右肩の伸びを感じる', quick: 0,  standard: 20, deep: 30, parentOnly: false },
-      { id: 14, category: '肩',         title: '肩：壁・床で伸ばす（左）',     point: 'いろいろな角度で左肩の伸びを感じる', quick: 0,  standard: 20, deep: 30, parentOnly: false },
-      { id: 15, category: '背中・倒立', title: '足抜き',                       point: 'お腹を浮かせず出来ればGOOD', quick: 0,  standard: 20, deep: 30, parentOnly: false },
-      { id: 16, category: '背中・倒立', title: 'あざらし',                     point: '胸を高く、体を反る', quick: 15, standard: 20, deep: 30, parentOnly: false },
-      { id: 17, category: '背中・倒立', title: 'えび',                         point: '背中・お尻を高く持ち上げる', quick: 0,  standard: 20, deep: 30, parentOnly: false },
-      { id: 18, category: '背中・倒立', title: '足首を持って引き上げる',       point: 'うつ伏せで外側から足首を持ち上に引き上げる。胸と膝は地面に着かないように', quick: 0, standard: 20, deep: 30, parentOnly: false },
-      { id: 19, category: '背中・倒立', title: '背倒立',                       point: '背中・お尻・足を一直線にまっすぐに', quick: 0,  standard: 20, deep: 30, parentOnly: false },
-      { id: 20, category: '体幹',       title: '体幹：プランク・下向き',       point: '肘を着いてお腹を下に。頭からかかとまで一直線', quick: 25, standard: 20, deep: 30, parentOnly: false },
-      { id: 21, category: '体幹',       title: '体幹：プランク・右横向き',     point: 'お尻が落ちないようにキープ', quick: 0,  standard: 20, deep: 30, parentOnly: false },
-      { id: 22, category: '体幹',       title: '体幹：プランク・左横向き',     point: 'お尻が落ちないようにキープ', quick: 0,  standard: 20, deep: 30, parentOnly: false },
-      { id: 23, category: '体幹',       title: '体幹：V字バランス',            point: '足と背中は地面に着けないようにバランス', quick: 20, standard: 20, deep: 30, parentOnly: false },
-      { id: 24, category: '背中・倒立', title: 'ブリッジ',                     point: 'お腹を高く・肘、膝を伸ばす', quick: 0,  standard: 20, deep: 30 },
+      {
+        id: 1, category: '足・手首', title: '手首の柔軟・手の平',
+        point: '指は自分の方を向けて、ゆっくり伸ばすのだ！',
+        voiceIntroFirst: '最初は、手首の柔軟、手の平なのだ！',
+        voiceIntro: '次は、手首の柔軟、手の平なのだ！',
+        voiceWork: 'スタートなのだ！指は自分の方を向けて、ゆっくり伸ばすのだ！',
+        quick: 10, standard: 15, deep: 20
+      },
+      {
+        id: 2, category: '足・手首', title: '手首の柔軟・手の甲',
+        point: '手の甲を地面に着けて、無理せず伸ばすのだ！',
+        voiceIntro: '次は、手首の柔軟、手の甲なのだ！',
+        voiceWork: 'スタートなのだ！手の甲を地面に着けて、無理せず伸ばすのだ！',
+        quick: 10, standard: 15, deep: 20
+      },
+      {
+        id: 3, category: '脚・股関節', title: '前屈（フレックス）',
+        point: '膝を伸ばし、つま先を上（自分の方）に向けて前に倒れるのだ！',
+        voiceIntro: '次は、前屈、フレックスなのだ！',
+        voiceWork: '前屈、フレックスなのだ！膝を伸ばして、つま先を上に向けるのだ！',
+        quick: 15, standard: 25, deep: 30
+      },
+      {
+        id: 4, category: '脚・股関節', title: '前屈（ポイント）',
+        point: '膝を伸ばし、つま先をまっすぐ前に伸ばして倒れるのだ！',
+        voiceIntro: '次は、前屈、ポイントなのだ！',
+        voiceWork: '前屈、ポイントなのだ！つま先をまっすぐ伸ばすのだ！',
+        quick: 15, standard: 25, deep: 30
+      },
+      {
+        id: 5, category: '脚・股関節', title: '股関節',
+        point: '足裏を合わせて、膝が床につくように開くのだ！',
+        voiceIntro: '次は、股関節なのだ！',
+        voiceWork: 'スタートなのだ！足裏を合わせて、膝が床につくように開くのだ！',
+        quick: 20, standard: 30, deep: 45
+      },
+      {
+        id: 6, category: '脚・股関節', title: '横開脚・右',
+        point: '膝は上向き、つま先を伸ばして右へ倒すのだ！',
+        voiceIntro: '次は、横開脚、右なのだ！',
+        voiceWork: 'スタートなのだ！膝は上向き、つま先を伸ばして右へ行くのだ！',
+        quick: 15, standard: 20, deep: 35
+      },
+      {
+        id: 7, category: '脚・股関節', title: '横開脚・左',
+        point: '膝は上向き、つま先を伸ばして左へ倒すのだ！',
+        voiceIntro: '次は、横開脚、左なのだ！',
+        voiceWork: 'スタートなのだ！膝は上向き、つま先を伸ばして左へ行くのだ！',
+        quick: 15, standard: 20, deep: 35
+      },
+      {
+        id: 8, category: '脚・股関節', title: '横開脚・前',
+        point: '膝が内側に倒れないように、前へ倒すのだ！',
+        voiceIntro: '次は、横開脚、前なのだ！',
+        voiceWork: 'スタートなのだ！膝が内側に倒れないように、前へ倒すのだ！',
+        quick: 15, standard: 20, deep: 35
+      },
+      {
+        id: 9, category: '脚・股関節', title: '前後開脚・右前',
+        point: '前後の足の向きをまっすぐにするのだ！',
+        voiceIntro: '次は、前後開脚、右前なのだ！',
+        voiceWork: 'スタートなのだ！前後の足の向きをまっすぐにするのだ！',
+        quick: 20, standard: 30, deep: 45
+      },
+      {
+        id: 10, category: '脚・股関節', title: '前後開脚・左前',
+        point: '骨盤をまっすぐ前に向ける意識なのだ！',
+        voiceIntro: '次は、前後開脚、左前なのだ！',
+        voiceWork: 'スタートなのだ！骨盤をまっすぐ前に向ける意識なのだ！',
+        quick: 20, standard: 30, deep: 45
+      },
+      {
+        id: 11, category: '肩', title: '肩：長座から後ろへ',
+        point: '手は広げすぎず肩幅と同じ！ゆっくり伸ばすのだ！',
+        voiceIntro: '次は、肩、長座から後ろへなのだ！',
+        voiceWork: 'スタートなのだ！手は肩幅と同じにして、ゆっくり伸ばすのだ！',
+        quick: 0, standard: 30, deep: 45
+      },
+      {
+        id: 12, category: '肩', title: '肩：ねこポーズ',
+        point: '手を伸ばしてお尻を高く！脇が地面に着くようにするのだ！',
+        parentNote: '※保護者は肩甲骨辺りを優しく押してサポートなのだ！',
+        voiceIntro: '次は、肩、ねこポーズなのだ！',
+        voiceWork: 'スタートなのだ！手を伸ばしてお尻を高く、脇が地面に着くようにするのだ！',
+        quick: 20, standard: 30, deep: 45
+      },
+      {
+        id: 13, category: '肩', title: '肩：壁・床で伸ばす（右）',
+        point: 'いろいろな角度で右肩の伸びを感じるのだ！',
+        voiceIntro: '次は、肩、壁や床で伸ばす、右なのだ！',
+        voiceWork: 'スタートなのだ！いろいろな角度で右肩の伸びを感じるのだ！',
+        quick: 0, standard: 20, deep: 30
+      },
+      {
+        id: 14, category: '肩', title: '肩：壁・床で伸ばす（左）',
+        point: 'いろいろな角度で左肩の伸びを感じるのだ！',
+        voiceIntro: '次は、肩、壁や床で伸ばす、左なのだ！',
+        voiceWork: 'スタートなのだ！いろいろな角度で左肩の伸びを感じるのだ！',
+        quick: 0, standard: 20, deep: 30
+      },
+      {
+        id: 15, category: '背中・倒立', title: '足抜き',
+        type: 'reps',
+        reps: 3,
+        estimatedSec: 30,
+        point: 'お腹を浮かさずに3回チャレンジするのだ！',
+        voiceIntro: '次は、足抜きなのだ！',
+        voiceWork: '足抜き、3回なのだ！終わったら、できたのだ、を押してほしいのだ！',
+        quick: 0, standard: 3, deep: 3
+      },
+      {
+        id: 16, category: '背中・倒立', title: 'あざらし',
+        point: '胸を高くして、体を反るのだ！',
+        voiceIntro: '次は、あざらしなのだ！',
+        voiceWork: 'スタートなのだ！胸を高くして、体を反るのだ！',
+        quick: 15, standard: 20, deep: 30
+      },
+      {
+        id: 17, category: '背中・倒立', title: 'えび',
+        point: '背中とお尻を高く持ち上げるのだ！',
+        voiceIntro: '次は、えびなのだ！',
+        voiceWork: 'スタートなのだ！背中とお尻を高く持ち上げるのだ！',
+        quick: 0, standard: 20, deep: 30
+      },
+      {
+        id: 18, category: '背中・倒立', title: '足首を持って引き上げる',
+        point: 'うつ伏せで外側から足首を持って上に引き上げるのだ！胸と膝は地面から浮かせるのだ！',
+        voiceIntro: '次は、足首を持って引き上げるのだ！',
+        voiceWork: 'スタートなのだ！外側から足首を持って、上に引き上げるのだ！',
+        quick: 0, standard: 20, deep: 30
+      },
+      {
+        id: 19, category: '背中・倒立', title: '背倒立',
+        point: '背中・お尻・足を一直線にまっすぐにするのだ！',
+        voiceIntro: '次は、背倒立なのだ！',
+        voiceWork: 'スタートなのだ！背中、お尻、足を一直線にまっすぐにするのだ！',
+        quick: 0, standard: 20, deep: 30
+      },
+      {
+        id: 20, category: '体幹', title: '体幹：プランク・下向き',
+        point: '肘を着いてお腹を下に！頭からかかとまで一直線なのだ！',
+        voiceIntro: '次は、体幹、プランク、下向きなのだ！',
+        voiceWork: 'スタートなのだ！頭からかかとまで、一直線にするのだ！',
+        quick: 25, standard: 20, deep: 30
+      },
+      {
+        id: 21, category: '体幹', title: '体幹：プランク・右横向き',
+        point: 'お尻が落ちないようにキープするのだ！',
+        voiceIntro: '次は、体幹、プランク、右横向きなのだ！',
+        voiceWork: 'スタートなのだ！お尻が落ちないようにキープするのだ！',
+        quick: 0, standard: 20, deep: 30
+      },
+      {
+        id: 22, category: '体幹', title: '体幹：プランク・左横向き',
+        point: 'お尻が落ちないようにキープするのだ！',
+        voiceIntro: '次は、体幹、プランク、左横向きなのだ！',
+        voiceWork: 'スタートなのだ！お尻が落ちないようにキープするのだ！',
+        quick: 0, standard: 20, deep: 30
+      },
+      {
+        id: 23, category: '体幹', title: '体幹：V字バランス',
+        point: '足と背中は地面に着けないようにバランスをとるのだ！',
+        voiceIntro: '次は、体幹、ブイ字バランスなのだ！',
+        voiceWork: 'スタートなのだ！足と背中は地面に着けないようにバランスをとるのだ！',
+        quick: 20, standard: 20, deep: 30
+      },
+      {
+        id: 24, category: '背中・倒立', title: 'ブリッジ',
+        point: 'お腹を高く！肘と膝をしっかり伸ばすのだ！',
+        voiceIntro: '次は、ブリッジなのだ！',
+        voiceWork: 'スタートなのだ！お腹を高く、肘と膝を伸ばすのだ！',
+        quick: 0, standard: 20, deep: 30
+      },
     ];
 
     /* ==========================================================================
        2. STATE
        ========================================================================== */
     let settings = {
-      selectedCourse: 'standard', // 'quick' | 'standard' | 'deep'
+      selectedCourse: 'standard',
       voiceEnabled: true,
       sfxEnabled: true,
     };
 
-    // logs: { 'YYYY-MM-DD': { course: 'quick'|'standard'|'deep', totalSeconds: number, sessions: ['standard'], conditions: { frontSplit:'◎', ... }, memo: '' } }
     let logs = {};
-
     let activeTab = 'home';
     let selectedLogDate = null;
 
-    // Timer state
     let timerState = {
       running: false,
       paused: false,
       courseId: 'standard',
-      steps: [],           // filtered exercises with duration
+      steps: [],
       currentIndex: 0,
-      phase: 'interval',   // 'interval' | 'work'
+      phase: 'interval', // 'interval' | 'work'
       remaining: 0,
       phaseTotal: 0,
       intervalId: null,
@@ -678,15 +949,33 @@
       wasPausedBeforeExitModal: false,
     };
 
-    // Temporary condition ratings on complete screen
     let draftConditions = {};
-
-    // Web Audio context (initialized lazily on user gesture)
     let audioCtx = null;
+    let voiceAudio = null;
 
     /* ==========================================================================
-       3. DATE & FORMAT HELPERS
+       3. DATE & FORMAT HELPERS (EXPLICIT JST / Asia/Tokyo)
        ========================================================================== */
+    function getJstTodayStr() {
+      try {
+        // 'en-CA' formats as YYYY-MM-DD in the specified timezone
+        const formatted = new Intl.DateTimeFormat('en-CA', {
+          timeZone: JST_TIMEZONE,
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+        }).format(new Date());
+        if (/^\d{4}-\d{2}-\d{2}$/.test(formatted)) return formatted;
+      } catch (e) {}
+      // Fallback: UTC + 9 hours
+      const jstMs = Date.now() + 9 * 60 * 60 * 1000;
+      const d = new Date(jstMs);
+      const y = d.getUTCFullYear();
+      const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+      const day = String(d.getUTCDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
     function toDateStr(date) {
       const y = date.getFullYear();
       const m = String(date.getMonth() + 1).padStart(2, '0');
@@ -700,8 +989,7 @@
     }
 
     function getTodayDate() {
-      const now = new Date();
-      return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return parseLocalDate(getJstTodayStr());
     }
 
     function formatDisplayDate(str) {
@@ -711,8 +999,9 @@
     }
 
     function formatDurationShort(totalSec) {
-      const m = Math.floor(totalSec / 60);
-      const s = totalSec % 60;
+      const safeSec = Number.isFinite(totalSec) ? Math.max(0, Math.round(totalSec)) : 0;
+      const m = Math.floor(safeSec / 60);
+      const s = safeSec % 60;
       if (s === 0) return `${m}分`;
       return `${m}分${s}秒`;
     }
@@ -720,9 +1009,11 @@
     function getCampDates() {
       const dates = [];
       const start = parseLocalDate(CAMP_START_STR);
-      for (let i = 0; i < 63; i++) {
-        const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
-        dates.push(toDateStr(d));
+      const end = parseLocalDate(TARGET_DATE_STR);
+      for (let cur = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+           cur <= end;
+           cur = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + 1)) {
+        dates.push(toDateStr(cur));
       }
       return dates;
     }
@@ -767,17 +1058,32 @@
     function getCourseSteps(courseId) {
       return EXERCISES
         .filter(ex => ex[courseId] > 0)
-        .map(ex => ({
-          ...ex,
-          duration: ex[courseId],
-        }));
+        .map(ex => {
+          if (ex.type === 'reps') {
+            return {
+              ...ex,
+              type: 'reps',
+              reps: ex[courseId],
+              duration: 0,
+              estimatedSec: ex.estimatedSec || 30,
+            };
+          }
+          return {
+            ...ex,
+            type: 'timer',
+            duration: ex[courseId],
+          };
+        });
     }
 
     function getCourseTotalSeconds(courseId) {
       const steps = getCourseSteps(courseId);
       const interval = COURSE_META[courseId].interval;
-      const workSum = steps.reduce((acc, s) => acc + s.duration, 0);
-      const intervalSum = steps.length > 0 ? steps.length * interval : 0; // includes initial prep
+      const workSum = steps.reduce((acc, s) => {
+        if (s.type === 'reps') return acc + (s.estimatedSec || 30);
+        return acc + (Number(s.duration) || 0);
+      }, 0);
+      const intervalSum = steps.length > 0 ? steps.length * interval : 0;
       return workSum + intervalSum;
     }
 
@@ -785,9 +1091,11 @@
        6. RENDERING: HOME
        ========================================================================== */
     function renderHome() {
-      const today = getTodayDate();
-      const todayStr = toDateStr(today);
+      const todayStr = getJstTodayStr();
+      const today = parseLocalDate(todayStr);
       const target = parseLocalDate(TARGET_DATE_STR);
+      const campDates = getCampDates();
+      const totalCampDays = campDates.length;
 
       // Today badge
       const days = ['日', '月', '火', '水', '木', '金', '土'];
@@ -798,41 +1106,38 @@
       const diffDays = Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
       document.getElementById('countdown-days').textContent = diffDays;
 
-      // Phase
+      // Phase (Zundamon tone!)
       const phaseLabel = document.getElementById('phase-label');
       const phaseTitle = document.getElementById('phase-title');
       const phaseMsg = document.getElementById('phase-message');
 
-      if (todayStr < '2026-12-21') {
-        phaseLabel.textContent = 'PHASE 1（まもなく開始）';
-        phaseTitle.textContent = '土台・習慣づくり';
-        phaseMsg.textContent = 'まずはペースをつかもう。呼吸を止めずにじっくり。';
-      } else if (todayStr <= '2027-01-10') {
+      if (todayStr <= '2027-01-10') {
         phaseLabel.textContent = 'PHASE 1';
-        phaseTitle.textContent = '土台・習慣づくり';
-        phaseMsg.textContent = 'まずはペースをつかもう。呼吸を止めずにじっくり。';
+        phaseTitle.textContent = '土台・習慣づくりなのだ！';
+        phaseMsg.textContent = 'まずはペースをつかむのだ！呼吸を止めずにじっくり伸ばすのだ〜！';
       } else if (todayStr <= '2027-02-07') {
         phaseLabel.textContent = 'PHASE 2';
-        phaseTitle.textContent = '強化・美しさの追求';
-        phaseMsg.textContent = '膝裏とつま先の伸びを意識して、あと少しキープ。';
+        phaseTitle.textContent = '強化・美しさの追求なのだ！';
+        phaseMsg.textContent = '膝裏とつま先の伸びを意識して、あと少しキープするのだ！かっこいいのだ！';
       } else if (todayStr <= '2027-02-20') {
         phaseLabel.textContent = 'PHASE 3';
-        phaseTitle.textContent = '調整・ピーキング';
-        phaseMsg.textContent = '本番はもうすぐ。無理せず気持ちよくほぐそう。';
+        phaseTitle.textContent = '調整・ピーキングなのだ！';
+        phaseMsg.textContent = '本番はもうすぐなのだ！無理せず気持ちよくほぐすのだ！';
       } else if (todayStr === '2027-02-21') {
-        phaseLabel.textContent = 'GAME DAY';
-        phaseTitle.textContent = '大会本番！';
-        phaseMsg.textContent = 'これまで積み上げた自分を信じて、のびのびと演技しよう！';
+        phaseLabel.textContent = 'GAME DAY ★';
+        phaseTitle.textContent = 'いよいよ大会本番なのだ！';
+        phaseMsg.textContent = 'これまで積み上げた自分を信じて、のびのびと演技するのだ！ボクも応援してるのだ！';
       } else {
-        phaseLabel.textContent = 'COMPLETED';
-        phaseTitle.textContent = 'おつかれさまでした';
-        phaseMsg.textContent = '次の目標に向けて、これからも毎日の柔軟を続けよう。';
+        phaseLabel.textContent = 'COMPLETED ★';
+        phaseTitle.textContent = 'おつかれさまなのだ！';
+        phaseMsg.textContent = '次の目標に向けて、これからも毎日の柔軟を続けるのだ！';
       }
 
-      // Achieved count (within 63 days)
-      const campDates = getCampDates();
+      // Achieved count (within camp dates)
       const achieved = campDates.filter(d => logs[d]).length;
       document.getElementById('home-achieved-count').textContent = achieved;
+      document.getElementById('home-total-days').textContent = ` / ${totalCampDays}`;
+      document.getElementById('home-heatmap-title').textContent = `${totalCampDays}日間のあしあと`;
 
       // Course cards metadata & active style
       ['quick', 'standard', 'deep'].forEach(id => {
@@ -843,29 +1148,29 @@
 
         const card = document.getElementById(`course-card-${id}`);
         if (settings.selectedCourse === id) {
-          card.className = 'course-card relative text-left p-3.5 rounded-2xl border-2 border-lavender-400 bg-lavender-50 text-navy-900 shadow-card transition-all flex flex-col justify-between min-h-[126px]';
+          card.className = 'course-card relative text-left p-3 rounded-3xl border-2 border-zunda-500 bg-zunda-100 text-cocoa-900 shadow-pop transition-all flex flex-col justify-between min-h-[130px] -translate-y-0.5';
         } else {
-          card.className = 'course-card relative text-left p-3.5 rounded-2xl border-2 border-slate-100 bg-white text-slate-600 hover:border-slate-200 transition-all flex flex-col justify-between min-h-[126px]';
+          card.className = 'course-card relative text-left p-3 rounded-3xl border-2 border-zunda-200 bg-white text-cocoa-700 hover:border-zunda-300 transition-all flex flex-col justify-between min-h-[130px]';
         }
       });
 
       // Start button text
-      document.getElementById('start-btn-label').textContent = `${COURSE_META[settings.selectedCourse].label} をはじめる`;
+      document.getElementById('start-btn-label').textContent = `${COURSE_META[settings.selectedCourse].label} をはじめるのだ！`;
 
-      // Home heatmap preview (9 cols x 7 rows)
+      // Home heatmap preview (8 cols x 8 rows = 64 days)
       const homeHeatmap = document.getElementById('home-heatmap');
       homeHeatmap.innerHTML = '';
       campDates.forEach(dateStr => {
         const entry = logs[dateStr];
         const cell = document.createElement('div');
-        let colorClass = 'bg-slate-100';
+        let colorClass = 'bg-zunda-50 border border-zunda-200/70';
         if (entry) {
-          if (entry.course === 'quick') colorClass = 'bg-lavender-200';
-          else if (entry.course === 'standard') colorClass = 'bg-lavender-400';
-          else if (entry.course === 'deep') colorClass = 'bg-lavender-700';
+          if (entry.course === 'quick') colorClass = 'bg-zunda-200 border border-zunda-300';
+          else if (entry.course === 'standard') colorClass = 'bg-zunda-400 border border-zunda-500';
+          else if (entry.course === 'deep') colorClass = 'bg-berry-400 border border-berry-500';
         }
-        const isToday = dateStr === todayStr ? 'ring-2 ring-navy-800 ring-offset-1' : '';
-        cell.className = `aspect-square rounded-[4px] ${colorClass} ${isToday}`;
+        const isToday = dateStr === todayStr ? 'ring-2 ring-berry-500 ring-offset-1' : '';
+        cell.className = `aspect-square rounded-md ${colorClass} ${isToday}`;
         cell.title = dateStr;
         homeHeatmap.appendChild(cell);
       });
@@ -878,18 +1183,30 @@
     }
 
     /* ==========================================================================
-       7. RENDERING: LOG (63-DAY HEATMAP)
+       7. RENDERING: LOG (64-DAY HEATMAP, MON-SUN ALIGNED)
        ========================================================================== */
     function renderLog() {
       const campDates = getCampDates();
-      const todayStr = toDateStr(getTodayDate());
+      const totalDays = campDates.length;
+      const todayStr = getJstTodayStr();
       const achieved = campDates.filter(d => logs[d]).length;
-      const rate = Math.round((achieved / 63) * 100);
+      const rate = Math.round((achieved / totalDays) * 100);
 
-      document.getElementById('log-rate-badge').textContent = `${achieved} / 63 (${rate}%)`;
+      document.getElementById('log-rate-badge').textContent = `${achieved} / ${totalDays} (${rate}%)`;
 
       const container = document.getElementById('log-heatmap');
       container.innerHTML = '';
+
+      // Align first date to Mon(0)..Sun(6) grid
+      if (campDates.length > 0) {
+        const firstDay = parseLocalDate(campDates[0]).getDay(); // 0=Sun, 1=Mon, ...
+        const leadingBlanks = (firstDay + 6) % 7; // Sun -> 6, Mon -> 0
+        for (let i = 0; i < leadingBlanks; i++) {
+          const spacer = document.createElement('div');
+          spacer.className = 'aspect-square';
+          container.appendChild(spacer);
+        }
+      }
 
       campDates.forEach(dateStr => {
         const d = parseLocalDate(dateStr);
@@ -900,27 +1217,30 @@
 
         const btn = document.createElement('button');
         btn.type = 'button';
+        btn.dataset.date = dateStr;
         btn.onclick = () => selectLogDate(dateStr);
 
-        let bgClass = 'bg-slate-100 text-slate-400 hover:bg-slate-200';
+        let bgClass = 'bg-zunda-50 text-cocoa-700/60 border border-zunda-100 hover:bg-zunda-100';
         if (entry) {
-          if (entry.course === 'quick') bgClass = 'bg-lavender-200 text-navy-900';
-          else if (entry.course === 'standard') bgClass = 'bg-lavender-400 text-white';
-          else if (entry.course === 'deep') bgClass = 'bg-lavender-700 text-white';
+          if (entry.course === 'quick') bgClass = 'bg-zunda-200 text-cocoa-900 border border-zunda-300';
+          else if (entry.course === 'standard') bgClass = 'bg-zunda-400 text-white border border-zunda-500';
+          else if (entry.course === 'deep') bgClass = 'bg-berry-400 text-white border border-berry-500';
         } else if (isTarget) {
-          bgClass = 'bg-gold-50 text-gold-600 border border-gold-300';
+          bgClass = 'bg-lemon-100 text-berry-600 border-2 border-lemon-400';
         }
 
         const ringClass = isSelected
-          ? 'ring-2 ring-navy-900 ring-offset-2 scale-105 z-10'
-          : (isToday ? 'ring-2 ring-lavender-400 ring-offset-1' : '');
+          ? 'ring-2 ring-cocoa-900 ring-offset-2 scale-105 z-10'
+          : (isToday ? 'ring-2 ring-berry-400 ring-offset-1' : '');
 
-        btn.className = `relative aspect-square rounded-xl flex flex-col items-center justify-center font-display text-xs font-bold transition-all ${bgClass} ${ringClass}`;
+        btn.className = `relative aspect-square rounded-2xl flex flex-col items-center justify-center font-display text-xs font-bold transition-all ${bgClass} ${ringClass}`;
         btn.innerHTML = `<span>${d.getDate()}</span>`;
         if (d.getDate() === 1 || dateStr === CAMP_START_STR) {
-          btn.innerHTML += `<span class="text-[8px] leading-none opacity-75">${d.getMonth() + 1}月</span>`;
+          btn.innerHTML += `<span class="text-[8px] leading-none opacity-85 font-sans font-extrabold">${d.getMonth() + 1}月</span>`;
         } else if (isTarget) {
-          btn.innerHTML += `<span class="text-[8px] leading-none font-sans">大会</span>`;
+          btn.innerHTML += `<span class="text-[8px] leading-none font-sans font-extrabold">大会</span>`;
+        } else if (entry) {
+          btn.innerHTML += `<span class="text-[8px] leading-none">★</span>`;
         }
 
         container.appendChild(btn);
@@ -936,18 +1256,15 @@
     function selectLogDate(dateStr) {
       selectedLogDate = dateStr;
       renderLogDetail(dateStr);
-      // Update ring without full rebuild recursion
-      const campDates = getCampDates();
-      const buttons = document.getElementById('log-heatmap').children;
-      const todayStr = toDateStr(getTodayDate());
-      campDates.forEach((d, idx) => {
-        const btn = buttons[idx];
-        if (!btn) return;
-        btn.classList.remove('ring-2', 'ring-navy-900', 'ring-offset-2', 'scale-105', 'z-10', 'ring-lavender-400', 'ring-offset-1');
+      const todayStr = getJstTodayStr();
+      const buttons = document.querySelectorAll('#log-heatmap button[data-date]');
+      buttons.forEach(btn => {
+        const d = btn.dataset.date;
+        btn.classList.remove('ring-2', 'ring-cocoa-900', 'ring-offset-2', 'scale-105', 'z-10', 'ring-berry-400', 'ring-offset-1');
         if (d === dateStr) {
-          btn.classList.add('ring-2', 'ring-navy-900', 'ring-offset-2', 'scale-105', 'z-10');
+          btn.classList.add('ring-2', 'ring-cocoa-900', 'ring-offset-2', 'scale-105', 'z-10');
         } else if (d === todayStr) {
-          btn.classList.add('ring-2', 'ring-lavender-400', 'ring-offset-1');
+          btn.classList.add('ring-2', 'ring-berry-400', 'ring-offset-1');
         }
       });
     }
@@ -962,7 +1279,7 @@
 
       if (!entry) {
         badgeEl.classList.add('hidden');
-        bodyEl.innerHTML = `<p class="text-xs text-slate-400">この日の記録はまだありません。</p>`;
+        bodyEl.innerHTML = `<p class="text-xs font-bold text-cocoa-700/60">この日の記録はまだないのだ〜！</p>`;
         return;
       }
 
@@ -970,20 +1287,21 @@
       badgeEl.classList.remove('hidden');
       badgeEl.textContent = meta.label;
       badgeEl.className = 'font-display text-[11px] font-bold px-2.5 py-0.5 rounded-full ' +
-        (entry.course === 'deep' ? 'bg-lavender-700 text-white' :
-         entry.course === 'standard' ? 'bg-lavender-400 text-white' : 'bg-lavender-200 text-navy-900');
+        (entry.course === 'deep' ? 'bg-berry-400 text-white' :
+         entry.course === 'standard' ? 'bg-zunda-400 text-white' : 'bg-zunda-200 text-cocoa-900');
 
+      const safeSec = Number.isFinite(entry.totalSeconds) ? entry.totalSeconds : 0;
       let html = `<div class="space-y-3">`;
-      html += `<p class="text-xs text-slate-600">合計実施時間：<span class="font-bold text-navy-900">${formatDurationShort(entry.totalSeconds)}</span>（${entry.sessions ? entry.sessions.length : 1}回）</p>`;
+      html += `<p class="text-xs font-bold text-cocoa-700">合計実施時間：<span class="font-extrabold text-cocoa-900">${formatDurationShort(safeSec)}</span>（${entry.sessions ? entry.sessions.length : 1}回）なのだ！</p>`;
 
       if (entry.conditions && Object.keys(entry.conditions).length > 0) {
         html += `<div class="grid grid-cols-4 gap-2 pt-1">`;
         CONDITION_PARTS.forEach(p => {
           const val = entry.conditions[p.key] || '-';
           html += `
-            <div class="bg-slate-50 rounded-xl p-2 text-center border border-slate-100">
-              <p class="text-[10px] text-slate-500">${p.label}</p>
-              <p class="text-sm font-bold text-navy-800 mt-0.5">${val}</p>
+            <div class="bg-zunda-50 rounded-2xl p-2 text-center border border-zunda-200">
+              <p class="text-[10px] font-bold text-cocoa-700">${p.label}</p>
+              <p class="text-sm font-black text-zunda-700 mt-0.5">${val}</p>
             </div>
           `;
         });
@@ -991,7 +1309,7 @@
       }
 
       if (entry.memo && entry.memo.trim()) {
-        html += `<div class="bg-lavender-50/70 rounded-xl p-3 text-xs text-navy-800 leading-relaxed whitespace-pre-wrap">${escapeHtml(entry.memo)}</div>`;
+        html += `<div class="bg-lemon-50 border border-lemon-200 rounded-2xl p-3 text-xs font-bold text-cocoa-900 leading-relaxed whitespace-pre-wrap">${escapeHtml(entry.memo)}</div>`;
       }
 
       html += `</div>`;
@@ -1007,6 +1325,7 @@
        ========================================================================== */
     function renderSummary() {
       const campDates = getCampDates();
+      const totalDays = campDates.length;
       const allDates = Object.keys(logs);
 
       let totalSec = 0;
@@ -1014,7 +1333,8 @@
 
       allDates.forEach(d => {
         const entry = logs[d];
-        totalSec += entry.totalSeconds || 0;
+        const sec = Number(entry.totalSeconds);
+        if (Number.isFinite(sec)) totalSec += sec;
         if (entry.sessions && Array.isArray(entry.sessions)) {
           entry.sessions.forEach(c => { if (counts[c] !== undefined) counts[c]++; });
         } else if (entry.course && counts[entry.course] !== undefined) {
@@ -1025,17 +1345,17 @@
       const totalMin = Math.round(totalSec / 60);
       const totalHours = (totalSec / 3600).toFixed(1);
       const achieved = campDates.filter(d => logs[d]).length;
-      const rate = Math.round((achieved / 63) * 100);
+      const rate = Math.round((achieved / totalDays) * 100);
 
       document.getElementById('summary-total-min').textContent = totalMin;
-      document.getElementById('summary-total-hours').textContent = `（約 ${totalHours} 時間）`;
+      document.getElementById('summary-total-hours').textContent = `（約 ${totalHours} 時間なのだ！）`;
       document.getElementById('summary-days').textContent = achieved;
+      document.getElementById('summary-total-days').textContent = ` / ${totalDays}日`;
       document.getElementById('summary-rate').textContent = rate;
       document.getElementById('summary-count-quick').textContent = counts.quick;
       document.getElementById('summary-count-standard').textContent = counts.standard;
       document.getElementById('summary-count-deep').textContent = counts.deep;
 
-      // Memos list (newest first)
       const memoList = document.getElementById('summary-memo-list');
       const memoEntries = allDates
         .filter(d => logs[d].memo && logs[d].memo.trim())
@@ -1043,8 +1363,8 @@
 
       if (memoEntries.length === 0) {
         memoList.innerHTML = `
-          <div class="bg-white rounded-2xl p-6 text-center border border-slate-100 text-xs text-slate-400">
-            まだメモがありません。ストレッチ後にひとこと残すと、ここにたまっていきます。
+          <div class="bg-white rounded-3xl p-6 text-center border-2 border-zunda-200 text-xs font-bold text-cocoa-700/70">
+            まだメモがないのだ！ストレッチ後にひとこと残すと、ここにたまっていくのだ！
           </div>
         `;
         return;
@@ -1053,12 +1373,12 @@
       memoList.innerHTML = memoEntries.map(d => {
         const entry = logs[d];
         return `
-          <div class="bg-white rounded-2xl p-4 shadow-card border border-slate-100 space-y-1.5">
+          <div class="bg-white rounded-3xl p-4 shadow-card border-2 border-zunda-200 space-y-1.5">
             <div class="flex items-center justify-between">
-              <span class="font-display text-xs font-bold text-lavender-600">${formatDisplayDate(d)}</span>
-              <span class="font-display text-[10px] font-semibold text-slate-400 uppercase">${COURSE_META[entry.course]?.short || ''}</span>
+              <span class="font-display text-xs font-bold text-zunda-600">${formatDisplayDate(d)}</span>
+              <span class="font-display text-[10px] font-bold px-2 py-0.5 rounded-full bg-berry-50 text-berry-500 uppercase">${COURSE_META[entry.course]?.short || ''}</span>
             </div>
-            <p class="text-xs text-navy-800 leading-relaxed whitespace-pre-wrap">${escapeHtml(entry.memo)}</p>
+            <p class="text-xs font-bold text-cocoa-900 leading-relaxed whitespace-pre-wrap">${escapeHtml(entry.memo)}</p>
           </div>
         `;
       }).join('');
@@ -1074,12 +1394,12 @@
         const nav = document.getElementById(`nav-${t}`);
         if (t === tab) {
           view.classList.remove('hidden');
-          nav.classList.remove('text-slate-400');
-          nav.classList.add('text-lavender-500');
+          nav.classList.remove('text-cocoa-700/50');
+          nav.classList.add('text-zunda-600', 'scale-105');
         } else {
           view.classList.add('hidden');
-          nav.classList.add('text-slate-400');
-          nav.classList.remove('text-lavender-500');
+          nav.classList.add('text-cocoa-700/50');
+          nav.classList.remove('text-zunda-600', 'scale-105');
         }
       });
 
@@ -1095,22 +1415,28 @@
       const steps = getCourseSteps(courseId);
       const totalSec = getCourseTotalSeconds(courseId);
 
-      document.getElementById('modal-menu-title').textContent = `${meta.label} メニュー`;
-      document.getElementById('modal-menu-subtitle').textContent = `全${steps.length}ステップ・合計 ${formatDurationShort(totalSec)}（準備${meta.interval}秒含む）`;
+      document.getElementById('modal-menu-title').textContent = `${meta.label} メニューなのだ！`;
+      document.getElementById('modal-menu-subtitle').textContent = `全${steps.length}ステップ・目安 ${formatDurationShort(totalSec)}（準備${meta.interval}秒含む）`;
 
       const listEl = document.getElementById('modal-menu-list');
-      listEl.innerHTML = steps.map((s, idx) => `
-        <div class="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-100">
-          <span class="font-display text-xs font-bold text-lavender-500 w-5 pt-0.5 tabular-nums">${idx + 1}</span>
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center justify-between gap-2">
-              <p class="text-xs font-bold text-navy-900 truncate">${s.title}</p>
-              <span class="font-display text-xs font-bold text-navy-700 shrink-0 tabular-nums">${s.duration}秒</span>
+      listEl.innerHTML = steps.map((s, idx) => {
+        const badgeText = s.type === 'reps' ? `${s.reps}回` : `${s.duration}秒`;
+        const badgeStyle = s.type === 'reps'
+          ? 'bg-berry-100 text-berry-600 border-berry-200'
+          : 'bg-zunda-100 text-zunda-700 border-zunda-200';
+        return `
+          <div class="flex items-start gap-3 p-3 rounded-2xl bg-zunda-50/60 border border-zunda-200/80">
+            <span class="font-display text-xs font-bold text-white bg-zunda-400 w-6 h-6 rounded-full flex items-center justify-center shrink-0 tabular-nums">${idx + 1}</span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-xs font-extrabold text-cocoa-900 truncate">${s.title}</p>
+                <span class="font-display text-xs font-bold px-2 py-0.5 rounded-full border shrink-0 tabular-nums ${badgeStyle}">${badgeText}</span>
+              </div>
+              <p class="text-[11px] font-medium text-cocoa-700/80 mt-0.5 leading-snug">${s.point}</p>
             </div>
-            <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">${s.point}</p>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
 
       document.getElementById('modal-menu').classList.remove('hidden');
     }
@@ -1125,11 +1451,27 @@
       toast.classList.remove('hidden');
       setTimeout(() => {
         toast.classList.add('hidden');
-      }, 2200);
+      }, 2400);
+    }
+
+    function launchConfetti() {
+      const colors = ['#7ED957', '#FF6BAE', '#FFC926', '#7DD3FC', '#C5F0AC', '#FF94C8'];
+      for (let i = 0; i < 36; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = `${Math.random() * 100}vw`;
+        el.style.width = `${7 + Math.random() * 6}px`;
+        el.style.height = `${7 + Math.random() * 8}px`;
+        el.style.backgroundColor = colors[i % colors.length];
+        el.style.animationDelay = `${Math.random() * 0.6}s`;
+        el.style.animationDuration = `${1.9 + Math.random() * 1.1}s`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3500);
+      }
     }
 
     /* ==========================================================================
-       10. AUDIO (Web Speech API & Web Audio API) & WAKE LOCK
+       10. AUDIO (VOICEVOX Zundamon Audio Clips + Web Audio SFX + Fallback)
        ========================================================================== */
     function initAudio() {
       try {
@@ -1139,6 +1481,10 @@
         }
         if (audioCtx && audioCtx.state === 'suspended') {
           audioCtx.resume();
+        }
+        if (!voiceAudio) {
+          voiceAudio = new Audio();
+          voiceAudio.preload = 'auto';
         }
       } catch (e) {
         console.warn('Audio init error:', e);
@@ -1179,20 +1525,62 @@
       } catch (e) {}
     }
 
-    function speak(text) {
+    function playRepsDoneSfx() {
+      if (!settings.sfxEnabled || !audioCtx) return;
+      try {
+        const now = audioCtx.currentTime;
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.065);
+          gain.gain.setValueAtTime(0.16, now + idx * 0.065);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.065 + 0.22);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.065);
+          osc.stop(now + idx * 0.065 + 0.22);
+        });
+      } catch (e) {}
+    }
+
+    function speakFallback(text) {
       if (!settings.voiceEnabled || !('speechSynthesis' in window)) return;
       try {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = 'ja-JP';
         utter.rate = 1.08;
-        utter.pitch = 1.05;
+        utter.pitch = 1.2;
         window.speechSynthesis.speak(utter);
       } catch (e) {}
     }
 
+    function playVoiceClip(clipKey, fallbackText) {
+      if (!settings.voiceEnabled) return;
+      cancelSpeech();
+      if (!voiceAudio) {
+        voiceAudio = new Audio();
+      }
+      const src = `./audio/${clipKey}.wav`;
+      voiceAudio.onerror = () => {
+        if (fallbackText) speakFallback(fallbackText);
+      };
+      voiceAudio.src = src;
+      const playPromise = voiceAudio.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          if (fallbackText) speakFallback(fallbackText);
+        });
+      }
+    }
+
     function cancelSpeech() {
       try {
+        if (voiceAudio) {
+          voiceAudio.pause();
+          voiceAudio.currentTime = 0;
+        }
         if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       } catch (e) {}
     }
@@ -1202,9 +1590,7 @@
         if ('wakeLock' in navigator) {
           timerState.wakeLock = await navigator.wakeLock.request('screen');
         }
-      } catch (e) {
-        // Silently ignore on unsupported browsers or low battery
-      }
+      } catch (e) {}
     }
 
     async function releaseWakeLock() {
@@ -1225,8 +1611,8 @@
     function updateAudioToggleUI() {
       const vBtn = document.getElementById('btn-toggle-voice');
       const sBtn = document.getElementById('btn-toggle-sfx');
-      vBtn.className = `p-2 rounded-xl transition-colors ${settings.voiceEnabled ? 'bg-lavender-100 text-lavender-600' : 'bg-slate-100 text-slate-400'}`;
-      sBtn.className = `p-2 rounded-xl transition-colors ${settings.sfxEnabled ? 'bg-lavender-100 text-lavender-600' : 'bg-slate-100 text-slate-400'}`;
+      vBtn.className = `p-2.5 rounded-2xl border-2 transition-colors ${settings.voiceEnabled ? 'bg-zunda-100 border-zunda-300 text-zunda-700' : 'bg-white border-slate-200 text-slate-400'}`;
+      sBtn.className = `p-2.5 rounded-2xl border-2 transition-colors ${settings.sfxEnabled ? 'bg-zunda-100 border-zunda-300 text-zunda-700' : 'bg-white border-slate-200 text-slate-400'}`;
     }
 
     function toggleVoice() {
@@ -1243,7 +1629,7 @@
     }
 
     /* ==========================================================================
-       11. TIMER EXECUTION
+       11. TIMER EXECUTION (SUPPORTS BOTH TIMED & REPS STEPS)
        ========================================================================== */
     function startWorkout() {
       initAudio();
@@ -1285,19 +1671,35 @@
       if (phase === 'interval') {
         timerState.phaseTotal = meta.interval;
         timerState.remaining = meta.interval;
-        const prefix = index === 0 ? '最初は、' : '次は、';
-        speak(`${prefix}${step.title.replace(/[：・]/g, '、')}`);
+        if (index === 0 && step.voiceIntroFirst) {
+          playVoiceClip(`intro_first_${step.id}`, step.voiceIntroFirst);
+        } else {
+          playVoiceClip(`intro_${step.id}`, step.voiceIntro || `次は、${step.title}なのだ！`);
+        }
       } else {
-        timerState.phaseTotal = step.duration;
-        timerState.remaining = step.duration;
-        playChime();
-        speak(`スタート。${step.point}`);
+        if (step.type === 'reps') {
+          timerState.phaseTotal = 1;
+          timerState.remaining = 1;
+          playChime();
+          playVoiceClip(`work_${step.id}`, step.voiceWork || `${step.title}、${step.reps}回なのだ！終わったら、できたのだ、を押してほしいのだ！`);
+        } else {
+          timerState.phaseTotal = step.duration;
+          timerState.remaining = step.duration;
+          playChime();
+          playVoiceClip(`work_${step.id}`, step.voiceWork || `スタートなのだ！${step.point}`);
+        }
       }
       renderTimerUI();
     }
 
     function tick() {
       if (!timerState.running || timerState.paused) return;
+
+      const currentStep = timerState.steps[timerState.currentIndex];
+      // Do NOT auto-countdown during reps work phase
+      if (timerState.phase === 'work' && currentStep && currentStep.type === 'reps') {
+        return;
+      }
 
       timerState.remaining--;
 
@@ -1307,7 +1709,6 @@
         }
         renderTimerUI();
       } else {
-        // Phase ended
         if (timerState.phase === 'interval') {
           enterPhase('work', timerState.currentIndex);
         } else {
@@ -1320,28 +1721,50 @@
       }
     }
 
+    function completeRepsStep() {
+      if (!timerState.running) return;
+      const step = timerState.steps[timerState.currentIndex];
+      if (!step || step.type !== 'reps' || timerState.phase !== 'work') return;
+
+      playRepsDoneSfx();
+      if (timerState.currentIndex + 1 < timerState.steps.length) {
+        enterPhase('interval', timerState.currentIndex + 1);
+      } else {
+        finishWorkout();
+      }
+    }
+
     function renderTimerUI() {
       const step = timerState.steps[timerState.currentIndex];
       const totalSteps = timerState.steps.length;
       const isInterval = timerState.phase === 'interval';
+      const isRepsWork = !isInterval && step.type === 'reps';
 
       document.getElementById('timer-step-counter').textContent = `${timerState.currentIndex + 1} / ${totalSteps}`;
 
       // Overall progress
-      const completedFraction = (timerState.currentIndex + (isInterval ? 0 : (1 - timerState.remaining / timerState.phaseTotal))) / totalSteps;
+      let stepFraction = 0;
+      if (!isInterval) {
+        stepFraction = isRepsWork ? 0.5 : (timerState.phaseTotal > 0 ? (1 - timerState.remaining / timerState.phaseTotal) : 1);
+      }
+      const completedFraction = (timerState.currentIndex + stepFraction) / totalSteps;
       document.getElementById('timer-overall-bar').style.width = `${Math.min(100, Math.max(0, completedFraction * 100))}%`;
 
       // Badge & Ring color
       const badge = document.getElementById('timer-status-badge');
       const ring = document.getElementById('timer-ring-progress');
       if (isInterval) {
-        badge.textContent = timerState.currentIndex === 0 ? 'GET READY' : 'NEXT UP';
-        badge.className = 'px-3.5 py-1 rounded-full font-display text-xs font-bold tracking-[0.15em] uppercase mb-3 bg-gold-100 text-gold-600';
-        ring.style.stroke = '#F59E0B';
+        badge.textContent = timerState.currentIndex === 0 ? '★ GET READY ★' : '★ NEXT UP ★';
+        badge.className = 'px-4 py-1 rounded-full font-display text-xs font-bold tracking-[0.12em] uppercase mb-2 bg-lemon-100 text-lemon-500 border-2 border-lemon-300';
+        ring.style.stroke = '#FFC926';
+      } else if (isRepsWork) {
+        badge.textContent = `★ ${step.category}・回数チャレンジ ★`;
+        badge.className = 'px-4 py-1 rounded-full font-display text-xs font-bold tracking-[0.1em] uppercase mb-2 bg-berry-100 text-berry-500 border-2 border-berry-300';
+        ring.style.stroke = '#FF6BAE';
       } else {
-        badge.textContent = step.category;
-        badge.className = 'px-3.5 py-1 rounded-full font-display text-xs font-bold tracking-[0.15em] uppercase mb-3 bg-lavender-100 text-lavender-600';
-        ring.style.stroke = '#8B7EC8';
+        badge.textContent = `★ ${step.category} ★`;
+        badge.className = 'px-4 py-1 rounded-full font-display text-xs font-bold tracking-[0.12em] uppercase mb-2 bg-zunda-100 text-zunda-700 border-2 border-zunda-300';
+        ring.style.stroke = '#5EC23B';
       }
 
       // Title & Point
@@ -1356,24 +1779,47 @@
         parentNoteEl.classList.add('hidden');
       }
 
-      // Countdown digits & ring offset
-      document.getElementById('timer-seconds').textContent = timerState.remaining;
-      const progress = timerState.phaseTotal > 0 ? timerState.remaining / timerState.phaseTotal : 0;
-      const offset = RING_CIRCUMFERENCE * (1 - progress);
-      ring.style.strokeDashoffset = offset;
+      // Digits / Reps display & ring offset
+      const secondsEl = document.getElementById('timer-seconds');
+      const unitEl = document.getElementById('timer-unit');
+      const repsWrap = document.getElementById('reps-complete-wrap');
+      const pauseBtn = document.getElementById('btn-pause-resume');
+
+      if (isRepsWork) {
+        secondsEl.textContent = `${step.reps}回`;
+        secondsEl.className = 'font-display text-6xl font-bold text-berry-500 tracking-tight leading-none';
+        unitEl.textContent = '自分のペースで！';
+        unitEl.className = 'text-xs font-extrabold text-berry-500 tracking-wider mt-2';
+        ring.style.strokeDashoffset = 0;
+        repsWrap.classList.remove('hidden');
+        pauseBtn.classList.add('hidden');
+      } else {
+        secondsEl.textContent = timerState.remaining;
+        secondsEl.className = 'font-display text-7xl font-bold text-cocoa-900 tracking-tighter tabular-nums leading-none';
+        unitEl.textContent = 'SECONDS';
+        unitEl.className = 'font-display text-xs font-bold text-zunda-600 tracking-widest uppercase mt-2';
+        const progress = timerState.phaseTotal > 0 ? timerState.remaining / timerState.phaseTotal : 0;
+        ring.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - progress);
+        repsWrap.classList.add('hidden');
+        pauseBtn.classList.remove('hidden');
+      }
 
       // Next hint
       const nextHint = document.getElementById('timer-next-hint');
       if (isInterval) {
-        nextHint.textContent = '準備しよう';
+        nextHint.textContent = 'じゅんびするのだ！';
+      } else if (isRepsWork) {
+        nextHint.textContent = '3回できたら「できたのだ」をタップするのだ！';
       } else if (timerState.currentIndex + 1 < totalSteps) {
-        nextHint.textContent = `次：${timerState.steps[timerState.currentIndex + 1].title}`;
+        nextHint.textContent = `次：${timerState.steps[timerState.currentIndex + 1].title} なのだ！`;
       } else {
-        nextHint.textContent = 'これが最後の種目！';
+        nextHint.textContent = 'これが最後の種目なのだ！ファイト！';
       }
     }
 
     function togglePause() {
+      const step = timerState.steps[timerState.currentIndex];
+      if (timerState.phase === 'work' && step && step.type === 'reps') return;
       timerState.paused = !timerState.paused;
       updatePauseIcon();
       if (timerState.paused) {
@@ -1446,9 +1892,9 @@
        ========================================================================== */
     function finishWorkout() {
       stopTimerCleanup();
-      playChime();
-      setTimeout(() => playChime(), 180);
-      speak('お疲れさまでした！今日もよくがんばりました。');
+      playRepsDoneSfx();
+      launchConfetti();
+      playVoiceClip('finish', 'おつかれさまなのだ！今日もすっごくがんばって、えらいのだ！');
 
       document.getElementById('view-timer').classList.add('hidden');
 
@@ -1469,15 +1915,15 @@
         const current = draftConditions[p.key] || null;
         return `
           <div class="flex items-center justify-between">
-            <span class="text-sm font-semibold text-navy-800">${p.label}</span>
+            <span class="text-sm font-extrabold text-cocoa-900">${p.label}</span>
             <div class="flex gap-2">
               ${['◎', '○', '△'].map(mark => {
                 const active = current === mark;
                 const cls = active
-                  ? 'bg-lavender-400 text-white border-lavender-400 shadow-sm'
-                  : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100';
+                  ? 'bg-zunda-400 text-white border-zunda-500 shadow-sm scale-105'
+                  : 'bg-zunda-50 text-cocoa-700 border-zunda-200 hover:bg-zunda-100';
                 return `
-                  <button type="button" onclick="toggleCondition('${p.key}', '${mark}')" class="w-11 h-10 rounded-xl border text-sm font-bold transition-all ${cls}">
+                  <button type="button" onclick="toggleCondition('${p.key}', '${mark}')" class="w-11 h-10 rounded-2xl border-2 text-sm font-black transition-all ${cls}">
                     ${mark}
                   </button>
                 `;
@@ -1498,10 +1944,11 @@
     }
 
     function saveWorkoutLog() {
-      const todayStr = toDateStr(getTodayDate());
+      const todayStr = getJstTodayStr();
       const courseId = timerState.courseId;
       const newTier = COURSE_META[courseId].tier;
       const memo = document.getElementById('complete-memo').value.trim();
+      const addedSec = Number.isFinite(timerState.actualTotalSeconds) ? timerState.actualTotalSeconds : 0;
 
       const existing = logs[todayStr];
       if (existing) {
@@ -1510,10 +1957,11 @@
         const sessions = Array.isArray(existing.sessions) ? [...existing.sessions, courseId] : [existing.course, courseId];
         const mergedConditions = { ...(existing.conditions || {}), ...draftConditions };
         const mergedMemo = memo ? (existing.memo ? `${existing.memo}\n${memo}` : memo) : (existing.memo || '');
+        const prevSec = Number.isFinite(Number(existing.totalSeconds)) ? Number(existing.totalSeconds) : 0;
 
         logs[todayStr] = {
           course: bestCourse,
-          totalSeconds: (existing.totalSeconds || 0) + timerState.actualTotalSeconds,
+          totalSeconds: prevSec + addedSec,
           sessions,
           conditions: mergedConditions,
           memo: mergedMemo,
@@ -1521,7 +1969,7 @@
       } else {
         logs[todayStr] = {
           course: courseId,
-          totalSeconds: timerState.actualTotalSeconds,
+          totalSeconds: addedSec,
           sessions: [courseId],
           conditions: { ...draftConditions },
           memo,
@@ -1531,7 +1979,7 @@
       saveLogs();
       document.getElementById('view-complete').classList.add('hidden');
       switchTab('home');
-      showToast('記録を保存しました！');
+      showToast('記録を保存したのだ！えらいのだ！✨');
     }
 
     /* ==========================================================================
@@ -1539,7 +1987,6 @@
        ========================================================================== */
     function init() {
       loadData();
-      // Set initial ring stroke dasharray
       const ring = document.getElementById('timer-ring-progress');
       if (ring) {
         ring.style.strokeDasharray = RING_CIRCUMFERENCE;

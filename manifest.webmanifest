@@ -1,13 +1,13 @@
 {
-  "name": "ROAD TO 2027.02.21 | Gymnastics Stretch",
-  "short_name": "Gym Stretch",
-  "description": "2027.02.21 に向けた体操ストレッチ・コンディション記録アプリ",
+  "name": "ずんだもんストレッチ | ROAD TO 2027.02.21",
+  "short_name": "ずんだストレッチ",
+  "description": "ずんだもんと一緒にがんばる！2027.02.21 に向けた体操ストレッチ・記録アプリ",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F8FAFC",
-  "theme_color": "#1E293B",
+  "background_color": "#F3FBF2",
+  "theme_color": "#7ED957",
   "lang": "ja",
   "icons": [
     {
