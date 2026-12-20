@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ROAD TO 2027.02.21 | Gymnastics Stretch</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Outfit (English/Numbers), Inter, Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            base: '#F8FAFC',
+            surface: '#FFFFFF',
+            lavender: {
+              50: '#F5F3FB',
+              100: '#EAE6F7',
+              200: '#D4CCEE',
+              300: '#B5A8E0',
+              400: '#8B7EC8',
+              500: '#7263B5',
+              600: '#5A4B9C',
+              700: '#45387D',
+            },
+            navy: {
+              800: '#1E293B',
+              900: '#0F172A',
+            },
+            gold: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              500: '#F59E0B',
+              600: '#D97706',
+            }
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+            display: ['"Outfit"', '"Inter"', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 4px 20px -2px rgba(30, 41, 59, 0.05)',
+            'card': '0 2px 10px -1px rgba(30, 41, 59, 0.04)',
+            'glow': '0 8px 25px -4px rgba(139, 126, 200, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Smooth scrolling and subtle custom styling */
+    html, body {
+      background-color: #F8FAFC;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    .font-display {
+      font-family: 'Outfit', 'Inter', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Circular progress transition */
+    #timer-ring-progress {
+      transition: stroke-dashoffset 0.25s linear, stroke 0.3s ease;
+    }
+    /* Hide scrollbar for clean horizontal/vertical containers */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Safe area bottom padding for mobile */
+    .pb-safe {
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    }
+    .nav-safe {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    /* Subtle fade animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-lavender-200 selection:text-navy-900">
+
+  <!-- App Container (Centered mobile width on desktop) -->
+  <div id="app" class="max-w-md mx-auto min-h-screen bg-base relative flex flex-col">
+
+    <!-- ==================== TAB 1: HOME ==================== -->
+    <main id="view-home" class="flex-1 px-5 pt-6 pb-safe space-y-5 animate-fade-in">
+      
+      <!-- Top Header -->
+      <header class="flex items-center justify-between">
+        <div>
+          <p class="font-display text-[11px] font-bold tracking-[0.2em] text-lavender-500 uppercase">Gymnastics Log</p>
+          <h1 class="font-display text-lg font-extrabold tracking-tight text-navy-900">ROAD TO 2027.02.21</h1>
+        </div>
+        <div id="home-today-badge" class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-600 shadow-card">
+          --/--
+        </div>
+      </header>
+
+      <!-- Hero Countdown & Phase Card -->
+      <section class="relative overflow-hidden rounded-3xl bg-navy-800 text-white p-6 shadow-soft">
+        <!-- Decorative subtle gradients -->
+        <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-lavender-400/20 blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-10 -left-10 w-32 h-32 rounded-full bg-gold-500/10 blur-2xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex items-end justify-between">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-100 border border-gold-500/30 font-display text-[11px] font-semibold tracking-wider uppercase mb-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold-500"></span>
+              大会本番まで
+            </span>
+            <div class="flex items-baseline gap-1.5">
+              <span class="font-display text-2xl font-bold text-lavender-300">D-</span>
+              <span id="countdown-days" class="font-display text-6xl font-extrabold tracking-tight leading-none tabular-nums">63</span>
+              <span class="text-sm font-medium text-slate-300 ml-1">日</span>
+            </div>
+          </div>
+          <div class="text-right">
+            <p class="text-[11px] text-slate-400 font-medium">達成日数</p>
+            <p class="font-display text-xl font-bold text-white tabular-nums">
+              <span id="home-achieved-count">0</span><span class="text-xs text-slate-400 font-normal"> / 63</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Phase Divider & Message -->
+        <div class="relative z-10 mt-5 pt-4 border-t border-white/10">
+          <div class="flex items-center justify-between mb-1">
+            <span id="phase-label" class="font-display text-xs font-bold tracking-wider text-lavender-300 uppercase">PHASE 1</span>
+            <span id="phase-title" class="text-xs font-semibold text-white">土台・習慣づくり</span>
+          </div>
+          <p id="phase-message" class="text-xs text-slate-300 leading-relaxed">
+            まずはペースをつかもう。呼吸を止めずにじっくり。
+          </p>
+        </div>
+      </section>
+
+      <!-- Safety Mode Toggle -->
+      <section class="bg-white rounded-2xl p-4 shadow-card border border-slate-100 flex items-center justify-between">
+        <div>
+          <div class="flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-lavender-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+            <h2 class="text-sm font-bold text-navy-800">安全モード</h2>
+          </div>
+          <p id="safety-desc" class="text-[11px] text-slate-500 mt-0.5">ブリッジ・壁倒立をスキップします</p>
+        </div>
+        
+        <!-- Segmented Control -->
+        <div class="flex bg-slate-100 p-1 rounded-xl">
+          <button type="button" id="btn-mode-alone" onclick="setSafetyMode('alone')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all">
+            ひとりで
+          </button>
+          <button type="button" id="btn-mode-parent" onclick="setSafetyMode('parent')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all">
+            親と一緒
+          </button>
+        </div>
+      </section>
+
+      <!-- Course Selection (5m / 10m / 15m) -->
+      <section class="space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-sm font-bold text-navy-800">今日のコースを選択</h2>
+          <button type="button" onclick="openMenuModal()" class="text-xs font-semibold text-lavender-600 hover:text-lavender-700 flex items-center gap-1 py-1">
+            <span>メニュー一覧を確認</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <!-- 5 min QUICK -->
+          <button type="button" id="course-card-quick" onclick="selectCourse('quick')" class="course-card text-left p-3.5 rounded-2xl border-2 transition-all flex flex-col justify-between min-h-[126px]">
+            <div>
+              <span class="font-display text-[10px] font-bold tracking-widest uppercase block mb-0.5 opacity-80">QUICK</span>
+              <div class="flex items-baseline gap-0.5">
+                <span class="font-display text-2xl font-extrabold leading-none">5</span>
+                <span class="font-display text-xs font-semibold">min</span>
+              </div>
+              <p class="text-[10px] mt-1.5 leading-tight opacity-75">疲れた日・忙しい日</p>
+            </div>
+            <div class="pt-2 mt-2 border-t border-current/10 text-[10px] font-medium tabular-nums">
+              <span id="meta-quick-time">約5分</span>・<span id="meta-quick-count">14</span>種
+            </div>
+          </button>
+
+          <!-- 10 min STANDARD -->
+          <button type="button" id="course-card-standard" onclick="selectCourse('standard')" class="course-card relative text-left p-3.5 rounded-2xl border-2 transition-all flex flex-col justify-between min-h-[126px]">
+            <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-gold-500 text-white text-[9px] font-bold tracking-wider whitespace-nowrap shadow-sm">
+              おすすめ
+            </span>
+            <div>
+              <span class="font-display text-[10px] font-bold tracking-widest uppercase block mb-0.5 opacity-80">STANDARD</span>
+              <div class="flex items-baseline gap-0.5">
+                <span class="font-display text-2xl font-extrabold leading-none">10</span>
+                <span class="font-display text-xs font-semibold">min</span>
+              </div>
+              <p class="text-[10px] mt-1.5 leading-tight opacity-75">基本の全種目</p>
+            </div>
+            <div class="pt-2 mt-2 border-t border-current/10 text-[10px] font-medium tabular-nums">
+              <span id="meta-standard-time">約10分</span>・<span id="meta-standard-count">23</span>種
+            </div>
+          </button>
+
+          <!-- 15 min DEEP -->
+          <button type="button" id="course-card-deep" onclick="selectCourse('deep')" class="course-card text-left p-3.5 rounded-2xl border-2 transition-all flex flex-col justify-between min-h-[126px]">
+            <div>
+              <span class="font-display text-[10px] font-bold tracking-widest uppercase block mb-0.5 opacity-80">DEEP</span>
+              <div class="flex items-baseline gap-0.5">
+                <span class="font-display text-2xl font-extrabold leading-none">15</span>
+                <span class="font-display text-xs font-semibold">min</span>
+              </div>
+              <p class="text-[10px] mt-1.5 leading-tight opacity-75">休日・じっくり強化</p>
+            </div>
+            <div class="pt-2 mt-2 border-t border-current/10 text-[10px] font-medium tabular-nums">
+              <span id="meta-deep-time">約15分</span>・<span id="meta-deep-count">23</span>種
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Start CTA Button -->
+      <section>
+        <button type="button" onclick="startWorkout()" class="w-full py-4 px-6 rounded-2xl bg-lavender-400 hover:bg-lavender-500 active:scale-[0.98] text-white font-bold text-base shadow-glow transition-all flex items-center justify-center gap-2.5">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <span id="start-btn-label">10 min STANDARD をはじめる</span>
+        </button>
+        <p class="text-center text-[11px] text-slate-400 mt-2">
+          好きな音楽を流しながら使えます（BGMなし・音声ガイドのみ）
+        </p>
+      </section>
+
+      <!-- 63-Day Heatmap Preview -->
+      <section class="bg-white rounded-2xl p-4 shadow-card border border-slate-100">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="text-sm font-bold text-navy-800">63日間のあしあと</h2>
+            <p class="text-[11px] text-slate-400">2026/12/21 〜 2027/02/21</p>
+          </div>
+          <button type="button" onclick="switchTab('log')" class="text-xs font-semibold text-lavender-600 py-1 px-2 rounded-lg hover:bg-lavender-50 transition-colors">
+            くわしく
+          </button>
+        </div>
+        <div id="home-heatmap" class="grid grid-cols-9 gap-1.5">
+          <!-- Populated by JS (9 columns x 7 rows or 7 cols x 9 rows - 9x7 looks compact and sleek on home) -->
+        </div>
+        <div class="flex items-center justify-end gap-3 mt-3 text-[10px] text-slate-400">
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-100"></span>未実施</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-lavender-200"></span>5分</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-lavender-400"></span>10分</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-lavender-700"></span>15分</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==================== TAB 2: LOG ==================== -->
+    <main id="view-log" class="hidden flex-1 px-5 pt-6 pb-safe space-y-5 animate-fade-in">
+      <header>
+        <p class="font-display text-[11px] font-bold tracking-[0.2em] text-lavender-500 uppercase">Training Calendar</p>
+        <h1 class="text-xl font-bold text-navy-900">63日間の記録</h1>
+      </header>
+
+      <!-- Heatmap Card (9 weeks x 7 days: Mon-Sun) -->
+      <section class="bg-white rounded-3xl p-5 shadow-card border border-slate-100">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold text-navy-800">2026.12.21 - 2027.02.21</span>
+          <span id="log-rate-badge" class="font-display text-xs font-bold px-2.5 py-0.5 rounded-full bg-lavender-50 text-lavender-600">
+            0 / 63 (0%)
+          </span>
+        </div>
+
+        <!-- Day of week header -->
+        <div class="grid grid-cols-7 gap-2 text-center text-[10px] font-semibold text-slate-400 mb-2">
+          <div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div>土</div><div class="text-gold-600">日</div>
+        </div>
+
+        <!-- 63 cells -->
+        <div id="log-heatmap" class="grid grid-cols-7 gap-2">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="flex items-center justify-between mt-4 pt-3 border-t border-slate-100 text-[10px] text-slate-500">
+          <span>日付をタップして詳細を表示</span>
+          <div class="flex items-center gap-2">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-lavender-200"></span>5m</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-lavender-400"></span>10m</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-lavender-700"></span>15m</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selected Day Detail Card -->
+      <section id="log-detail-card" class="bg-white rounded-3xl p-5 shadow-card border border-slate-100">
+        <div class="flex items-center justify-between mb-3">
+          <h2 id="log-detail-date" class="font-display text-base font-bold text-navy-900">日付を選択してください</h2>
+          <span id="log-detail-badge" class="hidden text-[11px] font-bold px-2.5 py-0.5 rounded-full"></span>
+        </div>
+        <div id="log-detail-body" class="text-sm text-slate-500">
+          上のカレンダーからマスをタップすると、その日のコンディションやメモを確認できます。
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== TAB 3: SUMMARY (お守り) ==================== -->
+    <main id="view-summary" class="hidden flex-1 px-5 pt-6 pb-safe space-y-5 animate-fade-in">
+      <header>
+        <p class="font-display text-[11px] font-bold tracking-[0.2em] text-gold-600 uppercase">Confidence Charm</p>
+        <h1 class="text-xl font-bold text-navy-900">本番のためのお守り</h1>
+        <p class="text-xs text-slate-500 mt-1">これまで積み上げてきた努力の証。自信を持ってマットに立とう。</p>
+      </header>
+
+      <!-- Big Stats Card -->
+      <section class="rounded-3xl bg-gradient-to-br from-navy-800 to-navy-900 text-white p-6 shadow-soft space-y-5">
+        <div class="text-center pb-4 border-b border-white/10">
+          <p class="text-xs text-lavender-300 font-medium tracking-wider mb-1">累計ストレッチ時間</p>
+          <div class="flex items-baseline justify-center gap-1.5">
+            <span id="summary-total-min" class="font-display text-5xl font-extrabold tabular-nums">0</span>
+            <span class="text-sm font-medium text-slate-300">分</span>
+          </div>
+          <p id="summary-total-hours" class="text-[11px] text-slate-400 mt-1">（約 0.0 時間）</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 text-center">
+          <div class="bg-white/5 rounded-2xl p-3">
+            <p class="text-[11px] text-slate-400 mb-0.5">達成日数</p>
+            <p class="font-display text-2xl font-bold tabular-nums">
+              <span id="summary-days">0</span><span class="text-xs text-slate-400 font-normal"> / 63日</span>
+            </p>
+          </div>
+          <div class="bg-white/5 rounded-2xl p-3">
+            <p class="text-[11px] text-slate-400 mb-0.5">達成率</p>
+            <p class="font-display text-2xl font-bold text-gold-500 tabular-nums">
+              <span id="summary-rate">0</span><span class="text-sm font-semibold">%</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Course Breakdown -->
+      <section class="bg-white rounded-3xl p-5 shadow-card border border-slate-100">
+        <h2 class="text-sm font-bold text-navy-800 mb-3">コース別の実施回数</h2>
+        <div class="grid grid-cols-3 gap-2.5 text-center">
+          <div class="p-3 rounded-2xl bg-lavender-50 border border-lavender-100">
+            <p class="font-display text-[10px] font-bold text-lavender-500 uppercase">QUICK 5m</p>
+            <p id="summary-count-quick" class="font-display text-2xl font-extrabold text-navy-800 mt-1 tabular-nums">0</p>
+            <p class="text-[10px] text-slate-500">回</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-lavender-100/70 border border-lavender-200">
+            <p class="font-display text-[10px] font-bold text-lavender-600 uppercase">STANDARD 10m</p>
+            <p id="summary-count-standard" class="font-display text-2xl font-extrabold text-navy-800 mt-1 tabular-nums">0</p>
+            <p class="text-[10px] text-slate-500">回</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-navy-800/5 border border-slate-200">
+            <p class="font-display text-[10px] font-bold text-lavender-700 uppercase">DEEP 15m</p>
+            <p id="summary-count-deep" class="font-display text-2xl font-extrabold text-navy-800 mt-1 tabular-nums">0</p>
+            <p class="text-[10px] text-slate-500">回</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Past Memos Timeline -->
+      <section class="space-y-3">
+        <h2 class="text-sm font-bold text-navy-800 px-1">自分のがんばりメモ</h2>
+        <div id="summary-memo-list" class="space-y-2.5">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== BOTTOM NAVIGATION ==================== -->
+    <nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/90 backdrop-blur-md border-t border-slate-200/80 z-30 nav-safe">
+      <div class="grid grid-cols-3 h-16">
+        <button type="button" onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center justify-center gap-1 text-lavender-500 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+          </svg>
+          <span class="text-[10px] font-bold">今日</span>
+        </button>
+        <button type="button" onclick="switchTab('log')" id="nav-log" class="flex flex-col items-center justify-center gap-1 text-slate-400 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          <span class="text-[10px] font-bold">記録</span>
+        </button>
+        <button type="button" onclick="switchTab('summary')" id="nav-summary" class="flex flex-col items-center justify-center gap-1 text-slate-400 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+          </svg>
+          <span class="text-[10px] font-bold">お守り</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ==================== OVERLAY: TIMER SCREEN ==================== -->
+    <div id="view-timer" class="hidden fixed inset-0 max-w-md mx-auto bg-white z-40 flex flex-col justify-between p-6">
+      
+      <!-- Timer Top Bar -->
+      <div class="flex items-center justify-between">
+        <button type="button" onclick="requestExitTimer()" class="p-2.5 -ml-2 rounded-xl text-slate-500 hover:bg-slate-100 transition-colors" aria-label="終了">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+
+        <div class="text-center">
+          <p id="timer-course-name" class="font-display text-[11px] font-bold tracking-widest text-lavender-500 uppercase">STANDARD</p>
+          <p id="timer-step-counter" class="font-display text-sm font-bold text-navy-800 tabular-nums">1 / 23</p>
+        </div>
+
+        <!-- Audio Toggles -->
+        <div class="flex items-center gap-1">
+          <button type="button" id="btn-toggle-voice" onclick="toggleVoice()" class="p-2 rounded-xl text-xs font-bold transition-colors" aria-label="音声ガイド">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+            </svg>
+          </button>
+          <button type="button" id="btn-toggle-sfx" onclick="toggleSfx()" class="p-2 rounded-xl text-xs font-bold transition-colors" aria-label="効果音">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Overall Linear Progress Bar -->
+      <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mt-3">
+        <div id="timer-overall-bar" class="h-full bg-lavender-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Timer Center Content -->
+      <div class="flex-1 flex flex-col items-center justify-center text-center my-4">
+        
+        <!-- Status Badge (WORK / NEXT UP) -->
+        <span id="timer-status-badge" class="px-3.5 py-1 rounded-full font-display text-xs font-bold tracking-[0.15em] uppercase mb-3 bg-lavender-100 text-lavender-600">
+          STRETCH
+        </span>
+
+        <!-- Exercise Title -->
+        <h2 id="timer-title" class="text-2xl sm:text-3xl font-extrabold text-navy-900 leading-tight px-2 mb-6 min-h-[2.2em] flex items-center justify-center">
+          フレックス / ポイント
+        </h2>
+
+        <!-- Large SVG Circular Progress Ring -->
+        <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
+          <svg class="w-full h-full -rotate-90 transform" viewBox="0 0 220 220">
+            <!-- Background track -->
+            <circle cx="110" cy="110" r="96" stroke="#F1F5F9" stroke-width="12" fill="none" />
+            <!-- Progress ring -->
+            <circle id="timer-ring-progress" cx="110" cy="110" r="96" stroke="#8B7EC8" stroke-width="12" stroke-linecap="round" fill="none" stroke-dasharray="603.185" stroke-dashoffset="0" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="timer-seconds" class="font-display text-7xl sm:text-8xl font-extrabold text-navy-900 tracking-tighter tabular-nums leading-none">
+              20
+            </span>
+            <span id="timer-unit" class="font-display text-xs font-semibold text-slate-400 tracking-widest uppercase mt-2">
+              SECONDS
+            </span>
+          </div>
+        </div>
+
+        <!-- Key Point Box -->
+        <div id="timer-point-box" class="mt-6 w-full bg-slate-50 border border-slate-100 rounded-2xl p-4 min-h-[84px] flex flex-col items-center justify-center">
+          <p id="timer-point" class="text-sm font-medium text-navy-800 leading-relaxed">
+            つま先を上に引く・まっすぐ伸ばすを交互にリズムよく
+          </p>
+          <p id="timer-parent-note" class="hidden text-xs font-semibold text-gold-600 mt-1.5">
+            ※保護者は肩甲骨辺りを優しく押してサポート
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Timer Bottom Controls -->
+      <div class="pb-4 space-y-4">
+        <!-- Next Up Hint (during work) -->
+        <div id="timer-next-hint" class="text-center text-xs text-slate-400 h-4 truncate">
+          次：手首の柔軟・手の平
+        </div>
+
+        <div class="flex items-center justify-center gap-6">
+          <button type="button" onclick="prevStep()" class="w-14 h-14 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-navy-800 flex items-center justify-center transition-all" aria-label="前の種目">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12.066 11.2a1 1 0 000 1.6l5.334 4A1 1 0 0019 16V8a1 1 0 00-1.6-.8l-5.333 4zM4.066 11.2a1 1 0 000 1.6l5.334 4A1 1 0 0011 16V8a1 1 0 00-1.6-.8l-5.334 4z"/>
+            </svg>
+          </button>
+
+          <button type="button" id="btn-pause-resume" onclick="togglePause()" class="w-20 h-20 rounded-3xl bg-navy-800 hover:bg-navy-900 active:scale-95 text-white shadow-soft flex items-center justify-center transition-all" aria-label="一時停止">
+            <svg id="icon-pause" class="w-8 h-8 fill-current" viewBox="0 0 24 24">
+              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+            </svg>
+            <svg id="icon-play" class="hidden w-8 h-8 fill-current ml-1" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </button>
+
+          <button type="button" onclick="nextStep()" class="w-14 h-14 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-navy-800 flex items-center justify-center transition-all" aria-label="次の種目">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.933 12.8a1 1 0 000-1.6L6.6 7.2A1 1 0 005 8v8a1 1 0 001.6.8l5.333-4zM19.933 12.8a1 1 0 000-1.6l-5.333-4A1 1 0 0013 8v8a1 1 0 001.6.8l5.333-4z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== OVERLAY: COMPLETION & LOG SCREEN ==================== -->
+    <div id="view-complete" class="hidden fixed inset-0 max-w-md mx-auto bg-base z-40 overflow-y-auto p-6">
+      <div class="min-h-full flex flex-col justify-between space-y-6 py-4">
+        
+        <div class="text-center space-y-2 pt-2">
+          <div class="w-16 h-16 mx-auto rounded-3xl bg-gold-100 text-gold-600 flex items-center justify-center mb-3 shadow-sm">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+          <p class="font-display text-xs font-bold tracking-[0.2em] text-gold-600 uppercase">WELL DONE!</p>
+          <h2 class="text-2xl font-extrabold text-navy-900">お疲れさま！</h2>
+          <p class="text-sm text-slate-500">
+            <span id="complete-course-label" class="font-bold text-navy-800">10 min STANDARD</span>（<span id="complete-time-label">約10分</span>）を完了しました。
+          </p>
+        </div>
+
+        <!-- Condition Rating -->
+        <div class="bg-white rounded-3xl p-5 shadow-card border border-slate-100 space-y-4">
+          <div>
+            <h3 class="text-sm font-bold text-navy-800">今日のコンディション <span class="text-[11px] font-normal text-slate-400">（任意）</span></h3>
+            <p class="text-[11px] text-slate-400 mt-0.5">それぞれの部位の感触をタップ</p>
+          </div>
+
+          <div class="space-y-3" id="condition-rows">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Memo Input -->
+        <div class="bg-white rounded-3xl p-5 shadow-card border border-slate-100 space-y-2">
+          <label for="complete-memo" class="block text-sm font-bold text-navy-800">ひとことメモ <span class="text-[11px] font-normal text-slate-400">（任意）</span></label>
+          <textarea id="complete-memo" rows="3" placeholder="例：今日は右の開脚が楽だった！肩もよく伸びた。" class="w-full rounded-2xl bg-slate-50 border border-slate-200 p-3 text-sm text-navy-800 placeholder:text-slate-400 focus:outline-none focus:border-lavender-400 focus:ring-2 focus:ring-lavender-100 transition-all resize-none"></textarea>
+        </div>
+
+        <!-- Save Button -->
+        <div class="pt-2">
+          <button type="button" onclick="saveWorkoutLog()" class="w-full py-4 rounded-2xl bg-navy-800 hover:bg-navy-900 active:scale-[0.98] text-white font-bold text-base shadow-soft transition-all">
+            記録を保存してホームへ
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: MENU LIST ==================== -->
+    <div id="modal-menu" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-navy-900/50 backdrop-blur-xs">
+      <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl max-h-[82vh] flex flex-col overflow-hidden shadow-2xl animate-fade-in">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+          <div>
+            <h3 id="modal-menu-title" class="text-base font-bold text-navy-900">メニュー一覧</h3>
+            <p id="modal-menu-subtitle" class="text-xs text-slate-500">インターバル4秒含む</p>
+          </div>
+          <button type="button" onclick="closeMenuModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+        <div id="modal-menu-list" class="flex-1 overflow-y-auto p-4 space-y-2">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: CONFIRM EXIT ==================== -->
+    <div id="modal-confirm-exit" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-navy-900/50 backdrop-blur-xs px-6">
+      <div class="w-full max-w-xs bg-white rounded-3xl p-6 text-center shadow-2xl space-y-4 animate-fade-in">
+        <h3 class="text-base font-bold text-navy-900">トレーニングを終了しますか？</h3>
+        <p class="text-xs text-slate-500 leading-relaxed">途中でやめると、今回の記録は保存されません。</p>
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" onclick="cancelExitTimer()" class="py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-navy-800 transition-colors">
+            続ける
+          </button>
+          <button type="button" onclick="confirmExitTimer()" class="py-3 rounded-xl bg-rose-500 hover:bg-rose-600 text-xs font-bold text-white transition-colors">
+            終了する
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TOAST MESSAGE ==================== -->
+    <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-navy-900 text-white text-xs font-semibold shadow-lg transition-all">
+      記録を保存しました！
+    </div>
+
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. CONSTANTS & MENU DATA
+       ========================================================================== */
+    const TARGET_DATE_STR = '2027-02-21';
+    const CAMP_START_STR = '2026-12-21'; // 63 days: 2026-12-21 (Mon) to 2027-02-21 (Sun)
+    const STORAGE_KEY_LOGS = 'gym_stretch_logs_v1';
+    const STORAGE_KEY_SETTINGS = 'gym_stretch_settings_v1';
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 96; // 603.185
+
+    const COURSE_META = {
+      quick:    { id: 'quick',    label: '5 min QUICK',    short: 'QUICK',    interval: 5, tier: 1 },
+      standard: { id: 'standard', label: '10 min STANDARD', short: 'STANDARD', interval: 4, tier: 2 },
+      deep:     { id: 'deep',     label: '15 min DEEP',     short: 'DEEP',     interval: 4, tier: 3 },
+    };
+
+    const CONDITION_PARTS = [
+      { key: 'frontSplit', label: '前後開脚' },
+      { key: 'sideSplit',  label: '横開脚' },
+      { key: 'shoulder',   label: '肩' },
+      { key: 'core',       label: '体幹' },
+    ];
+
+    // All 25 steps (17 exercises split into left/right/front/palm/back)
+    const EXERCISES = [
+      { id: 1,  category: '足・手首',   title: 'フレックス / ポイント',         point: 'つま先を上に引く・まっすぐ伸ばすを交互にリズムよく', quick: 15, standard: 20, deep: 30, parentOnly: false },
+      { id: 2,  category: '足・手首',   title: '手首の柔軟・手の平',           point: '指は自分の方を向け、ゆっくり伸ばす', quick: 10, standard: 15, deep: 20, parentOnly: false },
+      { id: 3,  category: '足・手首',   title: '手首の柔軟・手の甲',           point: '手の甲を地面に着け、無理せず伸ばす', quick: 10, standard: 15, deep: 20, parentOnly: false },
+      { id: 4,  category: '脚・股関節', title: '前屈',                         point: '膝をしっかり伸ばしたまま倒す', quick: 20, standard: 30, deep: 45, parentOnly: false },
+      { id: 5,  category: '脚・股関節', title: '股関節',                       point: '足裏を合わせ、膝が床につくように開く', quick: 20, standard: 30, deep: 45, parentOnly: false },
+      { id: 6,  category: '脚・股関節', title: '横開脚・右',                   point: '膝は上向き、つま先を伸ばして右へ', quick: 15, standard: 20, deep: 35, parentOnly: false },
+      { id: 7,  category: '脚・股関節', title: '横開脚・左',                   point: '膝は上向き、つま先を伸ばして左へ', quick: 15, standard: 20, deep: 35, parentOnly: false },
+      { id: 8,  category: '脚・股関節', title: '横開脚・前',                   point: '膝が内側に倒れないように前へ倒す', quick: 15, standard: 20, deep: 35, parentOnly: false },
+      { id: 9,  category: '脚・股関節', title: '前後開脚・右前',               point: '前後の足の向きをまっすぐに', quick: 20, standard: 30, deep: 45, parentOnly: false },
+      { id: 10, category: '脚・股関節', title: '前後開脚・左前',               point: '骨盤をまっすぐ前に向ける意識で', quick: 20, standard: 30, deep: 45, parentOnly: false },
+      { id: 11, category: '肩',         title: '肩：長座から後ろへ',           point: '手は広げすぎず肩幅と同じ。ゆっくり伸ばす', quick: 0,  standard: 30, deep: 45, parentOnly: false },
+      { id: 12, category: '肩',         title: '肩：ねこポーズ',               point: '手を伸ばしお尻を高く。脇が地面に着くように', parentNote: '※保護者は肩甲骨辺りを優しく押してサポート', quick: 20, standard: 30, deep: 45, parentOnly: false },
+      { id: 13, category: '肩',         title: '肩：壁・床で伸ばす（右）',     point: 'いろいろな角度で右肩の伸びを感じる', quick: 0,  standard: 20, deep: 30, parentOnly: false },
+      { id: 14, category: '肩',         title: '肩：壁・床で伸ばす（左）',     point: 'いろいろな角度で左肩の伸びを感じる', quick: 0,  standard: 20, deep: 30, parentOnly: false },
+      { id: 15, category: '背中・倒立', title: '足抜き',                       point: 'お腹を浮かせず出来ればGOOD', quick: 0,  standard: 20, deep: 30, parentOnly: false },
+      { id: 16, category: '背中・倒立', title: 'あざらし',                     point: '胸を高く、体を反る', quick: 15, standard: 20, deep: 30, parentOnly: false },
+      { id: 17, category: '背中・倒立', title: 'えび',                         point: '背中・お尻を高く持ち上げる', quick: 0,  standard: 20, deep: 30, parentOnly: false },
+      { id: 18, category: '背中・倒立', title: '足首を持って引き上げる',       point: 'うつ伏せで外側から足首を持ち上に引き上げる。胸と膝は地面に着かないように', quick: 0, standard: 20, deep: 30, parentOnly: false },
+      { id: 19, category: '背中・倒立', title: '背倒立',                       point: '背中・お尻・足を一直線にまっすぐに', quick: 0,  standard: 20, deep: 30, parentOnly: false },
+      { id: 20, category: '体幹',       title: '体幹：プランク・下向き',       point: '肘を着いてお腹を下に。頭からかかとまで一直線', quick: 25, standard: 20, deep: 30, parentOnly: false },
+      { id: 21, category: '体幹',       title: '体幹：プランク・右横向き',     point: 'お尻が落ちないようにキープ', quick: 0,  standard: 20, deep: 30, parentOnly: false },
+      { id: 22, category: '体幹',       title: '体幹：プランク・左横向き',     point: 'お尻が落ちないようにキープ', quick: 0,  standard: 20, deep: 30, parentOnly: false },
+      { id: 23, category: '体幹',       title: '体幹：V字バランス',            point: '足と背中は地面に着けないようにバランス', quick: 20, standard: 20, deep: 30, parentOnly: false },
+      { id: 24, category: '背中・倒立', title: 'ブリッジ',                     point: 'お腹を高く・肘、膝を伸ばす', quick: 0,  standard: 20, deep: 30, parentOnly: true },
+      { id: 25, category: '背中・倒立', title: '壁倒立',                       point: 'お腹を壁側でもOK。まっすぐキープ', quick: 0,  standard: 30, deep: 45, parentOnly: true },
+    ];
+
+    /* ==========================================================================
+       2. STATE
+       ========================================================================== */
+    let settings = {
+      safetyMode: 'alone',      // 'alone' | 'parent'
+      selectedCourse: 'standard', // 'quick' | 'standard' | 'deep'
+      voiceEnabled: true,
+      sfxEnabled: true,
+    };
+
+    // logs: { 'YYYY-MM-DD': { course: 'quick'|'standard'|'deep', totalSeconds: number, sessions: ['standard'], conditions: { frontSplit:'◎', ... }, memo: '' } }
+    let logs = {};
+
+    let activeTab = 'home';
+    let selectedLogDate = null;
+
+    // Timer state
+    let timerState = {
+      running: false,
+      paused: false,
+      courseId: 'standard',
+      steps: [],           // filtered exercises with duration
+      currentIndex: 0,
+      phase: 'interval',   // 'interval' | 'work'
+      remaining: 0,
+      phaseTotal: 0,
+      intervalId: null,
+      actualTotalSeconds: 0,
+      wakeLock: null,
+      wasPausedBeforeExitModal: false,
+    };
+
+    // Temporary condition ratings on complete screen
+    let draftConditions = {};
+
+    // Web Audio context (initialized lazily on user gesture)
+    let audioCtx = null;
+
+    /* ==========================================================================
+       3. DATE & FORMAT HELPERS
+       ========================================================================== */
+    function toDateStr(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseLocalDate(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function getTodayDate() {
+      const now = new Date();
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    }
+
+    function formatDisplayDate(str) {
+      const d = parseLocalDate(str);
+      const days = ['日', '月', '火', '水', '木', '金', '土'];
+      return `${d.getMonth() + 1}/${d.getDate()}（${days[d.getDay()]}）`;
+    }
+
+    function formatDurationShort(totalSec) {
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      if (s === 0) return `${m}分`;
+      return `${m}分${s}秒`;
+    }
+
+    function getCampDates() {
+      const dates = [];
+      const start = parseLocalDate(CAMP_START_STR);
+      for (let i = 0; i < 63; i++) {
+        const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+        dates.push(toDateStr(d));
+      }
+      return dates;
+    }
+
+    /* ==========================================================================
+       4. PERSISTENCE
+       ========================================================================== */
+    function loadData() {
+      try {
+        const savedSettings = localStorage.getItem(STORAGE_KEY_SETTINGS);
+        if (savedSettings) {
+          settings = { ...settings, ...JSON.parse(savedSettings) };
+        }
+        const savedLogs = localStorage.getItem(STORAGE_KEY_LOGS);
+        if (savedLogs) {
+          logs = JSON.parse(savedLogs);
+        }
+      } catch (e) {
+        console.warn('Failed to load localStorage:', e);
+      }
+    }
+
+    function saveSettings() {
+      try {
+        localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(settings));
+      } catch (e) {
+        console.warn('Failed to save settings:', e);
+      }
+    }
+
+    function saveLogs() {
+      try {
+        localStorage.setItem(STORAGE_KEY_LOGS, JSON.stringify(logs));
+      } catch (e) {
+        console.warn('Failed to save logs:', e);
+      }
+    }
+
+    /* ==========================================================================
+       5. COURSE & MENU LOGIC
+       ========================================================================== */
+    function getCourseSteps(courseId, safetyMode) {
+      return EXERCISES
+        .filter(ex => ex[courseId] > 0)
+        .filter(ex => !(safetyMode === 'alone' && ex.parentOnly))
+        .map(ex => ({
+          ...ex,
+          duration: ex[courseId],
+        }));
+    }
+
+    function getCourseTotalSeconds(courseId, safetyMode) {
+      const steps = getCourseSteps(courseId, safetyMode);
+      const interval = COURSE_META[courseId].interval;
+      const workSum = steps.reduce((acc, s) => acc + s.duration, 0);
+      const intervalSum = steps.length > 0 ? steps.length * interval : 0; // includes initial prep
+      return workSum + intervalSum;
+    }
+
+    /* ==========================================================================
+       6. RENDERING: HOME
+       ========================================================================== */
+    function renderHome() {
+      const today = getTodayDate();
+      const todayStr = toDateStr(today);
+      const target = parseLocalDate(TARGET_DATE_STR);
+
+      // Today badge
+      const days = ['日', '月', '火', '水', '木', '金', '土'];
+      document.getElementById('home-today-badge').textContent = `${today.getMonth() + 1}/${today.getDate()} (${days[today.getDay()]})`;
+
+      // Countdown
+      const diffMs = target.getTime() - today.getTime();
+      const diffDays = Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
+      document.getElementById('countdown-days').textContent = diffDays;
+
+      // Phase
+      const phaseLabel = document.getElementById('phase-label');
+      const phaseTitle = document.getElementById('phase-title');
+      const phaseMsg = document.getElementById('phase-message');
+
+      if (todayStr < '2026-12-21') {
+        phaseLabel.textContent = 'PHASE 1（まもなく開始）';
+        phaseTitle.textContent = '土台・習慣づくり';
+        phaseMsg.textContent = 'まずはペースをつかもう。呼吸を止めずにじっくり。';
+      } else if (todayStr <= '2027-01-10') {
+        phaseLabel.textContent = 'PHASE 1';
+        phaseTitle.textContent = '土台・習慣づくり';
+        phaseMsg.textContent = 'まずはペースをつかもう。呼吸を止めずにじっくり。';
+      } else if (todayStr <= '2027-02-07') {
+        phaseLabel.textContent = 'PHASE 2';
+        phaseTitle.textContent = '強化・美しさの追求';
+        phaseMsg.textContent = '膝裏とつま先の伸びを意識して、あと少しキープ。';
+      } else if (todayStr <= '2027-02-20') {
+        phaseLabel.textContent = 'PHASE 3';
+        phaseTitle.textContent = '調整・ピーキング';
+        phaseMsg.textContent = '本番はもうすぐ。無理せず気持ちよくほぐそう。';
+      } else if (todayStr === '2027-02-21') {
+        phaseLabel.textContent = 'GAME DAY';
+        phaseTitle.textContent = '大会本番！';
+        phaseMsg.textContent = 'これまで積み上げた自分を信じて、のびのびと演技しよう！';
+      } else {
+        phaseLabel.textContent = 'COMPLETED';
+        phaseTitle.textContent = 'おつかれさまでした';
+        phaseMsg.textContent = '次の目標に向けて、これからも毎日の柔軟を続けよう。';
+      }
+
+      // Achieved count (within 63 days)
+      const campDates = getCampDates();
+      const achieved = campDates.filter(d => logs[d]).length;
+      document.getElementById('home-achieved-count').textContent = achieved;
+
+      // Safety mode toggle UI
+      const btnAlone = document.getElementById('btn-mode-alone');
+      const btnParent = document.getElementById('btn-mode-parent');
+      const safetyDesc = document.getElementById('safety-desc');
+
+      if (settings.safetyMode === 'alone') {
+        btnAlone.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-navy-900 shadow-sm transition-all';
+        btnParent.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:text-navy-800 transition-all';
+        safetyDesc.textContent = 'ブリッジ・壁倒立をスキップします';
+      } else {
+        btnParent.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-lavender-400 text-white shadow-sm transition-all';
+        btnAlone.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:text-navy-800 transition-all';
+        safetyDesc.textContent = 'ブリッジ・壁倒立を含めて実施します';
+      }
+
+      // Course cards metadata & active style
+      ['quick', 'standard', 'deep'].forEach(id => {
+        const steps = getCourseSteps(id, settings.safetyMode);
+        const totalSec = getCourseTotalSeconds(id, settings.safetyMode);
+        document.getElementById(`meta-${id}-time`).textContent = `約${Math.round(totalSec / 60)}分`;
+        document.getElementById(`meta-${id}-count`).textContent = steps.length;
+
+        const card = document.getElementById(`course-card-${id}`);
+        if (settings.selectedCourse === id) {
+          card.className = 'course-card relative text-left p-3.5 rounded-2xl border-2 border-lavender-400 bg-lavender-50 text-navy-900 shadow-card transition-all flex flex-col justify-between min-h-[126px]';
+        } else {
+          card.className = 'course-card relative text-left p-3.5 rounded-2xl border-2 border-slate-100 bg-white text-slate-600 hover:border-slate-200 transition-all flex flex-col justify-between min-h-[126px]';
+        }
+      });
+
+      // Start button text
+      document.getElementById('start-btn-label').textContent = `${COURSE_META[settings.selectedCourse].label} をはじめる`;
+
+      // Home heatmap preview (9 cols x 7 rows)
+      const homeHeatmap = document.getElementById('home-heatmap');
+      homeHeatmap.innerHTML = '';
+      campDates.forEach(dateStr => {
+        const entry = logs[dateStr];
+        const cell = document.createElement('div');
+        let colorClass = 'bg-slate-100';
+        if (entry) {
+          if (entry.course === 'quick') colorClass = 'bg-lavender-200';
+          else if (entry.course === 'standard') colorClass = 'bg-lavender-400';
+          else if (entry.course === 'deep') colorClass = 'bg-lavender-700';
+        }
+        const isToday = dateStr === todayStr ? 'ring-2 ring-navy-800 ring-offset-1' : '';
+        cell.className = `aspect-square rounded-[4px] ${colorClass} ${isToday}`;
+        cell.title = dateStr;
+        homeHeatmap.appendChild(cell);
+      });
+    }
+
+    function setSafetyMode(mode) {
+      settings.safetyMode = mode;
+      saveSettings();
+      renderHome();
+    }
+
+    function selectCourse(courseId) {
+      settings.selectedCourse = courseId;
+      saveSettings();
+      renderHome();
+    }
+
+    /* ==========================================================================
+       7. RENDERING: LOG (63-DAY HEATMAP)
+       ========================================================================== */
+    function renderLog() {
+      const campDates = getCampDates();
+      const todayStr = toDateStr(getTodayDate());
+      const achieved = campDates.filter(d => logs[d]).length;
+      const rate = Math.round((achieved / 63) * 100);
+
+      document.getElementById('log-rate-badge').textContent = `${achieved} / 63 (${rate}%)`;
+
+      const container = document.getElementById('log-heatmap');
+      container.innerHTML = '';
+
+      campDates.forEach(dateStr => {
+        const d = parseLocalDate(dateStr);
+        const entry = logs[dateStr];
+        const isToday = dateStr === todayStr;
+        const isTarget = dateStr === TARGET_DATE_STR;
+        const isSelected = dateStr === selectedLogDate;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectLogDate(dateStr);
+
+        let bgClass = 'bg-slate-100 text-slate-400 hover:bg-slate-200';
+        if (entry) {
+          if (entry.course === 'quick') bgClass = 'bg-lavender-200 text-navy-900';
+          else if (entry.course === 'standard') bgClass = 'bg-lavender-400 text-white';
+          else if (entry.course === 'deep') bgClass = 'bg-lavender-700 text-white';
+        } else if (isTarget) {
+          bgClass = 'bg-gold-50 text-gold-600 border border-gold-300';
+        }
+
+        const ringClass = isSelected
+          ? 'ring-2 ring-navy-900 ring-offset-2 scale-105 z-10'
+          : (isToday ? 'ring-2 ring-lavender-400 ring-offset-1' : '');
+
+        btn.className = `relative aspect-square rounded-xl flex flex-col items-center justify-center font-display text-xs font-bold transition-all ${bgClass} ${ringClass}`;
+        btn.innerHTML = `<span>${d.getDate()}</span>`;
+        if (d.getDate() === 1 || dateStr === CAMP_START_STR) {
+          btn.innerHTML += `<span class="text-[8px] leading-none opacity-75">${d.getMonth() + 1}月</span>`;
+        } else if (isTarget) {
+          btn.innerHTML += `<span class="text-[8px] leading-none font-sans">大会</span>`;
+        }
+
+        container.appendChild(btn);
+      });
+
+      if (selectedLogDate) {
+        renderLogDetail(selectedLogDate);
+      } else if (campDates.includes(todayStr)) {
+        selectLogDate(todayStr);
+      }
+    }
+
+    function selectLogDate(dateStr) {
+      selectedLogDate = dateStr;
+      renderLogDetail(dateStr);
+      // Update ring without full rebuild recursion
+      const campDates = getCampDates();
+      const buttons = document.getElementById('log-heatmap').children;
+      const todayStr = toDateStr(getTodayDate());
+      campDates.forEach((d, idx) => {
+        const btn = buttons[idx];
+        if (!btn) return;
+        btn.classList.remove('ring-2', 'ring-navy-900', 'ring-offset-2', 'scale-105', 'z-10', 'ring-lavender-400', 'ring-offset-1');
+        if (d === dateStr) {
+          btn.classList.add('ring-2', 'ring-navy-900', 'ring-offset-2', 'scale-105', 'z-10');
+        } else if (d === todayStr) {
+          btn.classList.add('ring-2', 'ring-lavender-400', 'ring-offset-1');
+        }
+      });
+    }
+
+    function renderLogDetail(dateStr) {
+      const titleEl = document.getElementById('log-detail-date');
+      const badgeEl = document.getElementById('log-detail-badge');
+      const bodyEl = document.getElementById('log-detail-body');
+
+      titleEl.textContent = formatDisplayDate(dateStr);
+      const entry = logs[dateStr];
+
+      if (!entry) {
+        badgeEl.classList.add('hidden');
+        bodyEl.innerHTML = `<p class="text-xs text-slate-400">この日の記録はまだありません。</p>`;
+        return;
+      }
+
+      const meta = COURSE_META[entry.course] || COURSE_META.standard;
+      badgeEl.classList.remove('hidden');
+      badgeEl.textContent = meta.label;
+      badgeEl.className = 'font-display text-[11px] font-bold px-2.5 py-0.5 rounded-full ' +
+        (entry.course === 'deep' ? 'bg-lavender-700 text-white' :
+         entry.course === 'standard' ? 'bg-lavender-400 text-white' : 'bg-lavender-200 text-navy-900');
+
+      let html = `<div class="space-y-3">`;
+      html += `<p class="text-xs text-slate-600">合計実施時間：<span class="font-bold text-navy-900">${formatDurationShort(entry.totalSeconds)}</span>（${entry.sessions ? entry.sessions.length : 1}回）</p>`;
+
+      if (entry.conditions && Object.keys(entry.conditions).length > 0) {
+        html += `<div class="grid grid-cols-4 gap-2 pt-1">`;
+        CONDITION_PARTS.forEach(p => {
+          const val = entry.conditions[p.key] || '-';
+          html += `
+            <div class="bg-slate-50 rounded-xl p-2 text-center border border-slate-100">
+              <p class="text-[10px] text-slate-500">${p.label}</p>
+              <p class="text-sm font-bold text-navy-800 mt-0.5">${val}</p>
+            </div>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      if (entry.memo && entry.memo.trim()) {
+        html += `<div class="bg-lavender-50/70 rounded-xl p-3 text-xs text-navy-800 leading-relaxed whitespace-pre-wrap">${escapeHtml(entry.memo)}</div>`;
+      }
+
+      html += `</div>`;
+      bodyEl.innerHTML = html;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    /* ==========================================================================
+       8. RENDERING: SUMMARY (お守り)
+       ========================================================================== */
+    function renderSummary() {
+      const campDates = getCampDates();
+      const allDates = Object.keys(logs);
+
+      let totalSec = 0;
+      let counts = { quick: 0, standard: 0, deep: 0 };
+
+      allDates.forEach(d => {
+        const entry = logs[d];
+        totalSec += entry.totalSeconds || 0;
+        if (entry.sessions && Array.isArray(entry.sessions)) {
+          entry.sessions.forEach(c => { if (counts[c] !== undefined) counts[c]++; });
+        } else if (entry.course && counts[entry.course] !== undefined) {
+          counts[entry.course]++;
+        }
+      });
+
+      const totalMin = Math.round(totalSec / 60);
+      const totalHours = (totalSec / 3600).toFixed(1);
+      const achieved = campDates.filter(d => logs[d]).length;
+      const rate = Math.round((achieved / 63) * 100);
+
+      document.getElementById('summary-total-min').textContent = totalMin;
+      document.getElementById('summary-total-hours').textContent = `（約 ${totalHours} 時間）`;
+      document.getElementById('summary-days').textContent = achieved;
+      document.getElementById('summary-rate').textContent = rate;
+      document.getElementById('summary-count-quick').textContent = counts.quick;
+      document.getElementById('summary-count-standard').textContent = counts.standard;
+      document.getElementById('summary-count-deep').textContent = counts.deep;
+
+      // Memos list (newest first)
+      const memoList = document.getElementById('summary-memo-list');
+      const memoEntries = allDates
+        .filter(d => logs[d].memo && logs[d].memo.trim())
+        .sort((a, b) => b.localeCompare(a));
+
+      if (memoEntries.length === 0) {
+        memoList.innerHTML = `
+          <div class="bg-white rounded-2xl p-6 text-center border border-slate-100 text-xs text-slate-400">
+            まだメモがありません。ストレッチ後にひとこと残すと、ここにたまっていきます。
+          </div>
+        `;
+        return;
+      }
+
+      memoList.innerHTML = memoEntries.map(d => {
+        const entry = logs[d];
+        return `
+          <div class="bg-white rounded-2xl p-4 shadow-card border border-slate-100 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-display text-xs font-bold text-lavender-600">${formatDisplayDate(d)}</span>
+              <span class="font-display text-[10px] font-semibold text-slate-400 uppercase">${COURSE_META[entry.course]?.short || ''}</span>
+            </div>
+            <p class="text-xs text-navy-800 leading-relaxed whitespace-pre-wrap">${escapeHtml(entry.memo)}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ==========================================================================
+       9. NAVIGATION & MODALS
+       ========================================================================== */
+    function switchTab(tab) {
+      activeTab = tab;
+      ['home', 'log', 'summary'].forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        const nav = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          view.classList.remove('hidden');
+          nav.classList.remove('text-slate-400');
+          nav.classList.add('text-lavender-500');
+        } else {
+          view.classList.add('hidden');
+          nav.classList.add('text-slate-400');
+          nav.classList.remove('text-lavender-500');
+        }
+      });
+
+      if (tab === 'home') renderHome();
+      if (tab === 'log') renderLog();
+      if (tab === 'summary') renderSummary();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function openMenuModal() {
+      const courseId = settings.selectedCourse;
+      const meta = COURSE_META[courseId];
+      const steps = getCourseSteps(courseId, settings.safetyMode);
+      const totalSec = getCourseTotalSeconds(courseId, settings.safetyMode);
+
+      document.getElementById('modal-menu-title').textContent = `${meta.label} メニュー`;
+      document.getElementById('modal-menu-subtitle').textContent = `全${steps.length}ステップ・合計 ${formatDurationShort(totalSec)}（準備${meta.interval}秒含む）`;
+
+      const listEl = document.getElementById('modal-menu-list');
+      listEl.innerHTML = steps.map((s, idx) => `
+        <div class="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-100">
+          <span class="font-display text-xs font-bold text-lavender-500 w-5 pt-0.5 tabular-nums">${idx + 1}</span>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs font-bold text-navy-900 truncate">${s.title}</p>
+              <span class="font-display text-xs font-bold text-navy-700 shrink-0 tabular-nums">${s.duration}秒</span>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">${s.point}</p>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('modal-menu').classList.remove('hidden');
+    }
+
+    function closeMenuModal() {
+      document.getElementById('modal-menu').classList.add('hidden');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2200);
+    }
+
+    /* ==========================================================================
+       10. AUDIO (Web Speech API & Web Audio API) & WAKE LOCK
+       ========================================================================== */
+    function initAudio() {
+      try {
+        if (!audioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) audioCtx = new AudioContext();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      } catch (e) {
+        console.warn('Audio init error:', e);
+      }
+    }
+
+    function playBeep(freq = 660, duration = 0.08) {
+      if (!settings.sfxEnabled || !audioCtx) return;
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playChime() {
+      if (!settings.sfxEnabled || !audioCtx) return;
+      try {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(880, now);
+        osc.frequency.setValueAtTime(1174.66, now + 0.09);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.35);
+      } catch (e) {}
+    }
+
+    function speak(text) {
+      if (!settings.voiceEnabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'ja-JP';
+        utter.rate = 1.08;
+        utter.pitch = 1.05;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function cancelSpeech() {
+      try {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      } catch (e) {}
+    }
+
+    async function requestWakeLock() {
+      try {
+        if ('wakeLock' in navigator) {
+          timerState.wakeLock = await navigator.wakeLock.request('screen');
+        }
+      } catch (e) {
+        // Silently ignore on unsupported browsers or low battery
+      }
+    }
+
+    async function releaseWakeLock() {
+      try {
+        if (timerState.wakeLock) {
+          await timerState.wakeLock.release();
+          timerState.wakeLock = null;
+        }
+      } catch (e) {}
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && timerState.running && !timerState.paused) {
+        requestWakeLock();
+      }
+    });
+
+    function updateAudioToggleUI() {
+      const vBtn = document.getElementById('btn-toggle-voice');
+      const sBtn = document.getElementById('btn-toggle-sfx');
+      vBtn.className = `p-2 rounded-xl transition-colors ${settings.voiceEnabled ? 'bg-lavender-100 text-lavender-600' : 'bg-slate-100 text-slate-400'}`;
+      sBtn.className = `p-2 rounded-xl transition-colors ${settings.sfxEnabled ? 'bg-lavender-100 text-lavender-600' : 'bg-slate-100 text-slate-400'}`;
+    }
+
+    function toggleVoice() {
+      settings.voiceEnabled = !settings.voiceEnabled;
+      saveSettings();
+      updateAudioToggleUI();
+      if (!settings.voiceEnabled) cancelSpeech();
+    }
+
+    function toggleSfx() {
+      settings.sfxEnabled = !settings.sfxEnabled;
+      saveSettings();
+      updateAudioToggleUI();
+    }
+
+    /* ==========================================================================
+       11. TIMER EXECUTION
+       ========================================================================== */
+    function startWorkout() {
+      initAudio();
+      const courseId = settings.selectedCourse;
+      const steps = getCourseSteps(courseId, settings.safetyMode);
+      if (steps.length === 0) return;
+
+      timerState = {
+        running: true,
+        paused: false,
+        courseId,
+        steps,
+        currentIndex: 0,
+        phase: 'interval',
+        remaining: COURSE_META[courseId].interval,
+        phaseTotal: COURSE_META[courseId].interval,
+        intervalId: null,
+        actualTotalSeconds: getCourseTotalSeconds(courseId, settings.safetyMode),
+        wakeLock: null,
+        wasPausedBeforeExitModal: false,
+      };
+
+      document.getElementById('timer-course-name').textContent = COURSE_META[courseId].label;
+      document.getElementById('view-timer').classList.remove('hidden');
+      updateAudioToggleUI();
+      updatePauseIcon();
+      requestWakeLock();
+
+      enterPhase('interval', 0);
+      timerState.intervalId = setInterval(tick, 1000);
+    }
+
+    function enterPhase(phase, index) {
+      timerState.phase = phase;
+      timerState.currentIndex = index;
+      const step = timerState.steps[index];
+      const meta = COURSE_META[timerState.courseId];
+
+      if (phase === 'interval') {
+        timerState.phaseTotal = meta.interval;
+        timerState.remaining = meta.interval;
+        const prefix = index === 0 ? '最初は、' : '次は、';
+        speak(`${prefix}${step.title.replace(/[：・]/g, '、')}`);
+      } else {
+        timerState.phaseTotal = step.duration;
+        timerState.remaining = step.duration;
+        playChime();
+        speak(`スタート。${step.point}`);
+      }
+      renderTimerUI();
+    }
+
+    function tick() {
+      if (!timerState.running || timerState.paused) return;
+
+      timerState.remaining--;
+
+      if (timerState.remaining > 0) {
+        if (timerState.remaining <= 3) {
+          playBeep(660, 0.07);
+        }
+        renderTimerUI();
+      } else {
+        // Phase ended
+        if (timerState.phase === 'interval') {
+          enterPhase('work', timerState.currentIndex);
+        } else {
+          if (timerState.currentIndex + 1 < timerState.steps.length) {
+            enterPhase('interval', timerState.currentIndex + 1);
+          } else {
+            finishWorkout();
+          }
+        }
+      }
+    }
+
+    function renderTimerUI() {
+      const step = timerState.steps[timerState.currentIndex];
+      const totalSteps = timerState.steps.length;
+      const isInterval = timerState.phase === 'interval';
+
+      document.getElementById('timer-step-counter').textContent = `${timerState.currentIndex + 1} / ${totalSteps}`;
+
+      // Overall progress
+      const completedFraction = (timerState.currentIndex + (isInterval ? 0 : (1 - timerState.remaining / timerState.phaseTotal))) / totalSteps;
+      document.getElementById('timer-overall-bar').style.width = `${Math.min(100, Math.max(0, completedFraction * 100))}%`;
+
+      // Badge & Ring color
+      const badge = document.getElementById('timer-status-badge');
+      const ring = document.getElementById('timer-ring-progress');
+      if (isInterval) {
+        badge.textContent = timerState.currentIndex === 0 ? 'GET READY' : 'NEXT UP';
+        badge.className = 'px-3.5 py-1 rounded-full font-display text-xs font-bold tracking-[0.15em] uppercase mb-3 bg-gold-100 text-gold-600';
+        ring.style.stroke = '#F59E0B';
+      } else {
+        badge.textContent = step.category;
+        badge.className = 'px-3.5 py-1 rounded-full font-display text-xs font-bold tracking-[0.15em] uppercase mb-3 bg-lavender-100 text-lavender-600';
+        ring.style.stroke = '#8B7EC8';
+      }
+
+      // Title & Point
+      document.getElementById('timer-title').textContent = step.title;
+      document.getElementById('timer-point').textContent = step.point;
+
+      const parentNoteEl = document.getElementById('timer-parent-note');
+      if (step.parentNote && settings.safetyMode === 'parent') {
+        parentNoteEl.textContent = step.parentNote;
+        parentNoteEl.classList.remove('hidden');
+      } else {
+        parentNoteEl.classList.add('hidden');
+      }
+
+      // Countdown digits & ring offset
+      document.getElementById('timer-seconds').textContent = timerState.remaining;
+      const progress = timerState.phaseTotal > 0 ? timerState.remaining / timerState.phaseTotal : 0;
+      const offset = RING_CIRCUMFERENCE * (1 - progress);
+      ring.style.strokeDashoffset = offset;
+
+      // Next hint
+      const nextHint = document.getElementById('timer-next-hint');
+      if (isInterval) {
+        nextHint.textContent = '準備しよう';
+      } else if (timerState.currentIndex + 1 < totalSteps) {
+        nextHint.textContent = `次：${timerState.steps[timerState.currentIndex + 1].title}`;
+      } else {
+        nextHint.textContent = 'これが最後の種目！';
+      }
+    }
+
+    function togglePause() {
+      timerState.paused = !timerState.paused;
+      updatePauseIcon();
+      if (timerState.paused) {
+        cancelSpeech();
+        releaseWakeLock();
+      } else {
+        requestWakeLock();
+      }
+    }
+
+    function updatePauseIcon() {
+      const iconPause = document.getElementById('icon-pause');
+      const iconPlay = document.getElementById('icon-play');
+      if (timerState.paused) {
+        iconPause.classList.add('hidden');
+        iconPlay.classList.remove('hidden');
+      } else {
+        iconPause.classList.remove('hidden');
+        iconPlay.classList.add('hidden');
+      }
+    }
+
+    function prevStep() {
+      const targetIdx = Math.max(0, timerState.currentIndex - 1);
+      enterPhase('interval', targetIdx);
+    }
+
+    function nextStep() {
+      if (timerState.currentIndex + 1 < timerState.steps.length) {
+        enterPhase('interval', timerState.currentIndex + 1);
+      } else {
+        finishWorkout();
+      }
+    }
+
+    function requestExitTimer() {
+      timerState.wasPausedBeforeExitModal = timerState.paused;
+      timerState.paused = true;
+      updatePauseIcon();
+      cancelSpeech();
+      document.getElementById('modal-confirm-exit').classList.remove('hidden');
+    }
+
+    function cancelExitTimer() {
+      document.getElementById('modal-confirm-exit').classList.add('hidden');
+      if (!timerState.wasPausedBeforeExitModal) {
+        timerState.paused = false;
+        updatePauseIcon();
+      }
+    }
+
+    function confirmExitTimer() {
+      document.getElementById('modal-confirm-exit').classList.add('hidden');
+      stopTimerCleanup();
+      document.getElementById('view-timer').classList.add('hidden');
+    }
+
+    function stopTimerCleanup() {
+      timerState.running = false;
+      if (timerState.intervalId) {
+        clearInterval(timerState.intervalId);
+        timerState.intervalId = null;
+      }
+      cancelSpeech();
+      releaseWakeLock();
+    }
+
+    /* ==========================================================================
+       12. COMPLETION & SAVE LOG
+       ========================================================================== */
+    function finishWorkout() {
+      stopTimerCleanup();
+      playChime();
+      setTimeout(() => playChime(), 180);
+      speak('お疲れさまでした！今日もよくがんばりました。');
+
+      document.getElementById('view-timer').classList.add('hidden');
+
+      const meta = COURSE_META[timerState.courseId];
+      document.getElementById('complete-course-label').textContent = meta.label;
+      document.getElementById('complete-time-label').textContent = formatDurationShort(timerState.actualTotalSeconds);
+
+      draftConditions = {};
+      document.getElementById('complete-memo').value = '';
+      renderConditionRows();
+
+      document.getElementById('view-complete').classList.remove('hidden');
+    }
+
+    function renderConditionRows() {
+      const container = document.getElementById('condition-rows');
+      container.innerHTML = CONDITION_PARTS.map(p => {
+        const current = draftConditions[p.key] || null;
+        return `
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-semibold text-navy-800">${p.label}</span>
+            <div class="flex gap-2">
+              ${['◎', '○', '△'].map(mark => {
+                const active = current === mark;
+                const cls = active
+                  ? 'bg-lavender-400 text-white border-lavender-400 shadow-sm'
+                  : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100';
+                return `
+                  <button type="button" onclick="toggleCondition('${p.key}', '${mark}')" class="w-11 h-10 rounded-xl border text-sm font-bold transition-all ${cls}">
+                    ${mark}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleCondition(key, mark) {
+      if (draftConditions[key] === mark) {
+        delete draftConditions[key];
+      } else {
+        draftConditions[key] = mark;
+      }
+      renderConditionRows();
+    }
+
+    function saveWorkoutLog() {
+      const todayStr = toDateStr(getTodayDate());
+      const courseId = timerState.courseId;
+      const newTier = COURSE_META[courseId].tier;
+      const memo = document.getElementById('complete-memo').value.trim();
+
+      const existing = logs[todayStr];
+      if (existing) {
+        const oldTier = COURSE_META[existing.course]?.tier || 0;
+        const bestCourse = newTier >= oldTier ? courseId : existing.course;
+        const sessions = Array.isArray(existing.sessions) ? [...existing.sessions, courseId] : [existing.course, courseId];
+        const mergedConditions = { ...(existing.conditions || {}), ...draftConditions };
+        const mergedMemo = memo ? (existing.memo ? `${existing.memo}\n${memo}` : memo) : (existing.memo || '');
+
+        logs[todayStr] = {
+          course: bestCourse,
+          totalSeconds: (existing.totalSeconds || 0) + timerState.actualTotalSeconds,
+          sessions,
+          conditions: mergedConditions,
+          memo: mergedMemo,
+        };
+      } else {
+        logs[todayStr] = {
+          course: courseId,
+          totalSeconds: timerState.actualTotalSeconds,
+          sessions: [courseId],
+          conditions: { ...draftConditions },
+          memo,
+        };
+      }
+
+      saveLogs();
+      document.getElementById('view-complete').classList.add('hidden');
+      switchTab('home');
+      showToast('記録を保存しました！');
+    }
+
+    /* ==========================================================================
+       13. INIT
+       ========================================================================== */
+    function init() {
+      loadData();
+      // Set initial ring stroke dasharray
+      const ring = document.getElementById('timer-ring-progress');
+      if (ring) {
+        ring.style.strokeDasharray = RING_CIRCUMFERENCE;
+      }
+      renderHome();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
