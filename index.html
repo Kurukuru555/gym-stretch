@@ -123,11 +123,40 @@
       animation: fadeIn 0.28s ease-out forwards;
     }
     @keyframes floaty {
-      0%, 100% { transform: translateY(0px) rotate(-1deg); }
-      50% { transform: translateY(-5px) rotate(1.5deg); }
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
     }
     .animate-floaty {
-      animation: floaty 2.8s ease-in-out infinite;
+      animation: floaty 2.6s ease-in-out infinite;
+    }
+    @keyframes zundaSway {
+      0%, 100% { transform: translateY(0px) rotate(-3deg) scale(1, 1); }
+      25% { transform: translateY(-6px) rotate(0deg) scale(0.98, 1.03); }
+      50% { transform: translateY(0px) rotate(3deg) scale(1.02, 0.98); }
+      75% { transform: translateY(-6px) rotate(0deg) scale(0.98, 1.03); }
+    }
+    .animate-zunda-sway {
+      animation: zundaSway 1.9s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+    @keyframes zundaTalk {
+      0%, 100% { transform: translateY(0px) scale(1, 1); }
+      50% { transform: translateY(-5px) scale(1.04, 0.96); }
+    }
+    .animate-zunda-talk {
+      animation: zundaTalk 0.26s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+    @keyframes zundaJump {
+      0% { transform: translateY(0) scale(1, 1); }
+      25% { transform: translateY(3px) scale(1.08, 0.9); }
+      55% { transform: translateY(-16px) scale(0.94, 1.08) rotate(-4deg); }
+      80% { transform: translateY(2px) scale(1.04, 0.96) rotate(2deg); }
+      100% { transform: translateY(0) scale(1, 1); }
+    }
+    .animate-zunda-jump {
+      animation: zundaJump 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: bottom center;
     }
     @keyframes popBounce {
       0% { transform: scale(0.92); }
@@ -203,8 +232,8 @@
       <!-- Top Header -->
       <header class="flex items-center justify-between bg-white/90 backdrop-blur-sm rounded-3xl px-4 py-3 border-2 border-zunda-200 shadow-card">
         <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-2xl bg-zunda-100 border-2 border-zunda-300 flex items-center justify-center shrink-0">
-            <svg class="w-9 h-9" viewBox="0 0 100 100"><use href="#zunda-fairy-svg"/></svg>
+          <div class="w-11 h-11 rounded-2xl bg-zunda-100 border-2 border-zunda-300 flex items-center justify-center shrink-0 overflow-hidden">
+            <img src="./images/zunda-idle.png" alt="ずんだもん" class="w-11 h-11 object-cover object-top" />
           </div>
           <div>
             <p class="font-display text-[10px] font-bold tracking-[0.16em] text-berry-500 uppercase">★ ZUNDA STRETCH ★</p>
@@ -237,7 +266,9 @@
             </div>
           </div>
           <div class="flex flex-col items-end shrink-0">
-            <svg class="w-16 h-16 animate-floaty drop-shadow-md" viewBox="0 0 100 100"><use href="#zunda-fairy-svg"/></svg>
+            <button type="button" onclick="pokeHomeZunda()" aria-label="ずんだもんを応援タップ" class="focus:outline-none">
+              <img id="home-zunda-img" src="./images/zunda-cheer.png" alt="チアリーダーずんだもん" class="h-24 w-auto object-contain animate-zunda-sway drop-shadow-md select-none" />
+            </button>
             <div class="mt-1 px-2.5 py-0.5 rounded-full bg-cocoa-900/25 backdrop-blur-xs text-[11px] font-bold tabular-nums">
               達成 <span id="home-achieved-count" class="font-display text-sm text-lemon-200">0</span><span id="home-total-days" class="opacity-85"> / 64</span>
             </div>
@@ -358,9 +389,10 @@
         </div>
       </section>
 
-      <!-- VOICEVOX Credit -->
-      <footer class="text-center text-[10px] font-bold text-cocoa-700/60 pb-2">
-        音声：VOICEVOX:ずんだもん
+      <!-- VOICEVOX & Official Illustration Credit -->
+      <footer class="text-center text-[10px] font-bold text-cocoa-700/60 pb-2 leading-relaxed">
+        音声：VOICEVOX:ずんだもん<br/>
+        イラスト：東北ずん子・ずんだもんプロジェクト（zunko.jp）
       </footer>
 
     </main>
@@ -479,8 +511,9 @@
         </div>
       </section>
 
-      <footer class="text-center text-[10px] font-bold text-cocoa-700/60 pb-2">
-        音声：VOICEVOX:ずんだもん
+      <footer class="text-center text-[10px] font-bold text-cocoa-700/60 pb-2 leading-relaxed">
+        音声：VOICEVOX:ずんだもん<br/>
+        イラスト：東北ずん子・ずんだもんプロジェクト（zunko.jp）
       </footer>
     </main>
 
@@ -573,8 +606,8 @@
               SECONDS
             </span>
           </div>
-          <!-- Mini cheering Zundamon on corner -->
-          <svg class="absolute -bottom-2 -right-2 w-14 h-14 animate-floaty drop-shadow" viewBox="0 0 100 100"><use href="#zunda-fairy-svg"/></svg>
+          <!-- Animated Cheering Official Zundamon -->
+          <img id="timer-zunda-img" src="./images/zunda-cheer.png" alt="応援ずんだもん" class="absolute -bottom-3 -right-5 h-24 w-auto object-contain animate-zunda-sway drop-shadow-md select-none pointer-events-none" />
         </div>
 
         <!-- Reps Manual Complete Button (Shown ONLY for reps exercises during work phase) -->
@@ -635,8 +668,8 @@
       <div class="min-h-full flex flex-col justify-between space-y-5 py-3">
 
         <div class="text-center space-y-2 pt-2">
-          <div class="w-24 h-24 mx-auto rounded-full bg-lemon-100 border-4 border-zunda-300 flex items-center justify-center mb-2 shadow-card animate-floaty">
-            <svg class="w-20 h-20" viewBox="0 0 100 100"><use href="#zunda-fairy-svg"/></svg>
+          <div class="w-28 h-28 mx-auto rounded-full bg-lemon-100 border-4 border-zunda-300 flex items-center justify-center mb-2 shadow-card overflow-visible">
+            <img id="complete-zunda-img" src="./images/zunda-happy.png" alt="バンザイずんだもん" class="h-28 w-auto object-contain animate-zunda-sway drop-shadow-md select-none" />
           </div>
           <p class="font-display text-xs font-bold tracking-[0.2em] text-berry-500 uppercase">★ WELL DONE! ★</p>
           <h2 class="text-2xl font-black text-cocoa-900">おつかれさまなのだ！</h2>
@@ -952,6 +985,66 @@
     let draftConditions = {};
     let audioCtx = null;
     let voiceAudio = null;
+    let zundaTalkTimer = null;
+    let zundaTalkFrame = 0;
+
+    function pokeHomeZunda() {
+      const img = document.getElementById('home-zunda-img');
+      if (!img) return;
+      initAudio();
+      playBeep(880, 0.06);
+      img.src = './images/zunda-happy.png';
+      img.classList.remove('animate-zunda-sway', 'animate-zunda-jump');
+      void img.offsetWidth;
+      img.classList.add('animate-zunda-jump');
+      setTimeout(() => {
+        img.classList.remove('animate-zunda-jump');
+        img.src = './images/zunda-cheer.png';
+        img.classList.add('animate-zunda-sway');
+      }, 750);
+    }
+
+    function setTimerZundaIdlePose() {
+      const img = document.getElementById('timer-zunda-img');
+      if (!img) return;
+      const step = timerState.steps[timerState.currentIndex];
+      const isInterval = timerState.phase === 'interval';
+      const isRepsWork = !isInterval && step && step.type === 'reps';
+      img.classList.remove('animate-zunda-talk');
+      img.classList.add('animate-zunda-sway');
+      if (isInterval) {
+        img.src = './images/zunda-idle.png';
+      } else if (isRepsWork) {
+        img.src = './images/zunda-happy.png';
+      } else {
+        img.src = './images/zunda-cheer.png';
+      }
+    }
+
+    function startZundaTalking() {
+      stopZundaTalking(false);
+      const img = document.getElementById('timer-zunda-img');
+      if (!img) return;
+      img.classList.remove('animate-zunda-sway');
+      img.classList.add('animate-zunda-talk');
+      zundaTalkFrame = 0;
+      const frames = timerState.phase === 'interval'
+        ? ['./images/zunda-talk.png', './images/zunda-idle.png']
+        : ['./images/zunda-cheer.png', './images/zunda-talk.png'];
+      img.src = frames[0];
+      zundaTalkTimer = setInterval(() => {
+        zundaTalkFrame = (zundaTalkFrame + 1) % frames.length;
+        img.src = frames[zundaTalkFrame];
+      }, 240);
+    }
+
+    function stopZundaTalking(restorePose = true) {
+      if (zundaTalkTimer) {
+        clearInterval(zundaTalkTimer);
+        zundaTalkTimer = null;
+      }
+      if (restorePose) setTimerZundaIdlePose();
+    }
 
     /* ==========================================================================
        3. DATE & FORMAT HELPERS (EXPLICIT JST / Asia/Tokyo)
@@ -1563,13 +1656,18 @@
         voiceAudio = new Audio();
       }
       const src = `./audio/${clipKey}.wav`;
+      voiceAudio.onplay = () => startZundaTalking();
+      voiceAudio.onended = () => stopZundaTalking(true);
+      voiceAudio.onpause = () => stopZundaTalking(true);
       voiceAudio.onerror = () => {
+        stopZundaTalking(true);
         if (fallbackText) speakFallback(fallbackText);
       };
       voiceAudio.src = src;
       const playPromise = voiceAudio.play();
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch(() => {
+          stopZundaTalking(true);
           if (fallbackText) speakFallback(fallbackText);
         });
       }
@@ -1577,6 +1675,7 @@
 
     function cancelSpeech() {
       try {
+        stopZundaTalking(true);
         if (voiceAudio) {
           voiceAudio.pause();
           voiceAudio.currentTime = 0;
@@ -1803,6 +1902,8 @@
         repsWrap.classList.add('hidden');
         pauseBtn.classList.remove('hidden');
       }
+
+      if (!zundaTalkTimer) setTimerZundaIdlePose();
 
       // Next hint
       const nextHint = document.getElementById('timer-next-hint');

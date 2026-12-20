@@ -1,11 +1,15 @@
-const CACHE_NAME = 'gym-stretch-v2';
+const CACHE_NAME = 'gym-stretch-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './icons/apple-touch-icon.png'
+  './icons/apple-touch-icon.png',
+  './images/zunda-idle.png',
+  './images/zunda-cheer.png',
+  './images/zunda-happy.png',
+  './images/zunda-talk.png'
 ];
 
 self.addEventListener('install', (event) => {
