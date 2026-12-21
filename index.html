@@ -2432,10 +2432,10 @@
           } else if (timerState.remaining === 1) {
             playBeep(784, 0.07);
             playVoiceClip('cd_1', 'いち！');
-          } else if (timerState.remaining === 20 && timerState.phaseTotal >= 25) {
+          } else if (timerState.remaining === 20 && timerState.phaseTotal >= 25 && !isVoicePlayingFlag) {
             const item = pickRandomItem(ZUNDA_REM20);
             playVoiceClip(item.key, item.text);
-          } else if (timerState.remaining === 10 && timerState.phaseTotal >= 15) {
+          } else if (timerState.remaining === 10 && timerState.phaseTotal >= 15 && !isVoicePlayingFlag) {
             const item = pickRandomItem(ZUNDA_REM10);
             playVoiceClip(item.key, item.text);
           } else if (
