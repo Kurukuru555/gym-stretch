@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gym-stretch-v4';
+const CACHE_NAME = 'gym-stretch-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
