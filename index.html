@@ -828,10 +828,28 @@
     const JST_TIMEZONE = 'Asia/Tokyo';
 
     const COURSE_META = {
-      quick:    { id: 'quick',    label: '5 min QUICK',     short: 'QUICK',    interval: 5, tier: 1 },
-      standard: { id: 'standard', label: '10 min STANDARD', short: 'STANDARD', interval: 4, tier: 2 },
-      deep:     { id: 'deep',     label: '15 min DEEP',     short: 'DEEP',     interval: 4, tier: 3 },
+      quick:    { id: 'quick',    label: '5 min QUICK',     short: 'QUICK',    interval: 6, tier: 1 },
+      standard: { id: 'standard', label: '10 min STANDARD', short: 'STANDARD', interval: 6, tier: 2 },
+      deep:     { id: 'deep',     label: '15 min DEEP',     short: 'DEEP',     interval: 6, tier: 3 },
     };
+
+    // Exact measured durations (seconds) of intro_*.wav clips so prep interval never cuts them off
+    const INTRO_DURATIONS = {
+      intro_first_1: 3.34,
+      intro_1: 3.23, intro_2: 3.24, intro_3: 3.00, intro_4: 2.81,
+      intro_5: 1.99, intro_6: 2.82, intro_7: 2.87, intro_8: 2.84,
+      intro_9: 3.23, intro_10: 3.27, intro_11: 3.06, intro_12: 2.71,
+      intro_13: 3.86, intro_14: 3.91, intro_15: 1.92, intro_16: 1.90,
+      intro_17: 1.69, intro_18: 2.83, intro_19: 2.06, intro_20: 3.72,
+      intro_21: 4.06, intro_22: 4.12, intro_23: 3.11, intro_24: 1.89,
+    };
+
+    function getStepIntervalSeconds(courseId, step, isFirst = false) {
+      const base = COURSE_META[courseId]?.interval || 6;
+      const key = (isFirst && step.voiceIntroFirst) ? `intro_first_${step.id}` : `intro_${step.id}`;
+      const dur = INTRO_DURATIONS[key] || 3.0;
+      return Math.max(base, Math.ceil(dur + 2.5));
+    }
 
     const CONDITION_PARTS = [
       { key: 'frontSplit', label: '前後開脚' },
@@ -1349,12 +1367,11 @@
 
     function getCourseTotalSeconds(courseId) {
       const steps = getCourseSteps(courseId);
-      const interval = COURSE_META[courseId].interval;
       const workSum = steps.reduce((acc, s) => {
         if (s.type === 'reps') return acc + (s.estimatedSec || 30);
         return acc + (Number(s.duration) || 0);
       }, 0);
-      const intervalSum = steps.length > 0 ? steps.length * interval : 0;
+      const intervalSum = steps.reduce((acc, s, idx) => acc + getStepIntervalSeconds(courseId, s, idx === 0), 0);
       return workSum + intervalSum;
     }
 
@@ -1795,7 +1812,7 @@
       const totalSec = getCourseTotalSeconds(courseId);
 
       document.getElementById('modal-menu-title').textContent = `${meta.label} メニューなのだ！`;
-      document.getElementById('modal-menu-subtitle').textContent = `全${steps.length}ステップ・目安 ${formatDurationShort(totalSec)}（準備${meta.interval}秒含む）`;
+      document.getElementById('modal-menu-subtitle').textContent = `全${steps.length}ステップ・目安 ${formatDurationShort(totalSec)}（準備${meta.interval}〜7秒含む）`;
 
       const listEl = document.getElementById('modal-menu-list');
       listEl.innerHTML = steps.map((s, idx) => {
@@ -2348,8 +2365,9 @@
       const meta = COURSE_META[timerState.courseId];
 
       if (phase === 'interval') {
-        timerState.phaseTotal = meta.interval;
-        timerState.remaining = meta.interval;
+        const intervalSec = getStepIntervalSeconds(timerState.courseId, step, index === 0);
+        timerState.phaseTotal = intervalSec;
+        timerState.remaining = intervalSec;
         const playIntro = () => {
           if (!timerState.running || timerState.paused || timerState.phase !== 'interval' || timerState.currentIndex !== index) return;
           if (index === 0 && step.voiceIntroFirst) {
@@ -2392,6 +2410,11 @@
           const item = drawNextBanter();
           if (item) playVoiceClip(item.key, item.text);
         }
+        return;
+      }
+
+      // If interval hits 0 while intro voice is still playing (e.g. mobile buffering), wait until it finishes
+      if (timerState.phase === 'interval' && timerState.remaining <= 1 && settings.voiceEnabled && isVoicePlayingFlag) {
         return;
       }
 
